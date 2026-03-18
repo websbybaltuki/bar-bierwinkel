@@ -24,6 +24,11 @@ const WHATSAPP_URL = import.meta.env.VITE_WHATSAPP_URL || "https://wa.me/3467005
 const INSTAGRAM_URL =
   import.meta.env.VITE_INSTAGRAM_PROFILE || "https://www.instagram.com/bierwinkel_elche/?hl=es";
 const PAGE_KEYS = ["inicio", "menu", "album", "visitanos"];
+const VISIBLE_ALLERGEN_CODES = ["gluten", "eggs", "soy", "dairy", "fish", "mustard", "sesame", "peanuts", "lupin"];
+const ALLERGEN_LABEL_OVERRIDES = {
+  dairy: "Leche",
+  sesame: "Sésamo"
+};
 
 // Mapeo: ID de cerveza (generado desde Cervezas.json) → archivo de imagen en /public/cervezas/
 // Sin mapeo (sin cerveza en el menú): Becks.jpeg, BarbarBok.jpeg, Corona.jpeg,
@@ -31,13 +36,14 @@ const PAGE_KEYS = ["inicio", "menu", "album", "visitanos"];
 const BEER_IMAGES = {
   // ── CERVEZAS DE TRIGO ──────────────────────────────────────────────────────
   "cervezas_botella_hoegaarden_grand_cru":      "/cervezas/HogaerdaaenGranCru.jpeg",       // Hoegaarden Grand Cru
+  "cervezas_botella_hoegaarden_fruto_prohibido": "/cervezas/Hogaardenfrutoprohibido.jpg",   // Hoegaarden Fruto Prohibido
   "cervezas_botella_paulaner_50cl":             "/cervezas/Paulaner.jpeg",                // Paulaner 50cl
   "cervezas_botella_weihenstephan_hefe_50cl":   "/cervezas/Weihenstephaner.jpeg",         // Weihenstephan Hefe 50cl
   "cervezas_botella_erdinger_pikantus_50cl":    "/cervezas/Erdinger.jpeg",                // Erdinger Pikantus 50cl
   "cervezas_botella_sanwald":                   "/cervezas/Sanwald.jpeg",                 // Sanwald
 
   // ── ESPECIALIDADES EXTRA ───────────────────────────────────────────────────
-  "cervezas_botella_la_chouffe":                "/cervezas/Lachouffe.jpeg",               // La Chouffe
+  "cervezas_botella_la_chouffe":                "/cervezas/Lachouffe.jpg",                // La Chouffe
   "cervezas_botella_becks":                     "/cervezas/Becks.jpeg",                   // Becks
   "cervezas_botella_dinckel_privaat":           "/cervezas/Dinckerlaker.jpeg",            // Dinckel Privaat
   "cervezas_botella_corona":                    "/cervezas/Corona.jpeg",                  // Corona
@@ -48,10 +54,12 @@ const BEER_IMAGES = {
   "cervezas_botella_delirium_red":              "/cervezas/Deliriumred.jpeg",             // Delirium Red
   "cervezas_botella_la_divine":                 "/cervezas/Ladivine.jpeg",                // La Divine
   "cervezas_botella_delirium_tremens":          "/cervezas/cerveza_botella_delirium_tremens.jpeg", // Delirium Tremens
+  "cervezas_botella_kasteel_donker":            "/cervezas/KasteelDonker.jpg",            // Kasteel Donker
   "cervezas_botella_kasteel_triple":            "/cervezas/Kaasteltriple.jpeg",           // Kasteel Triple
   "cervezas_botella_tripel_karmeliet":          "/cervezas/TripleKarmeliet.jpeg",         // Tripel Karmeliet
   "cervezas_botella_gulden_draak":              "/cervezas/GuldenDraak.jpeg",             // Gulden Draak
   "cervezas_botella_gulden_draak_9000":         "/cervezas/GuldenDrak9000.jpeg",          // Gulden Draak 9000
+  "cervezas_botella_satan_red":                 "/cervezas/Satanred.jpg",                 // Satan Red
   "cervezas_botella_satan_gold":                "/cervezas/Satan_gold.jpeg",              // Satan Gold
   "cervezas_botella_la_guillotine":             "/cervezas/La%20guillot%C3%ADneme.jpeg",  // La Guillotine
 
@@ -106,6 +114,8 @@ const BEER_IMAGES = {
   "cervezas_botella_urquell_pilsner":           "/cervezas/PilserUrquell.jpeg",           // Urquell Pilsner
   "cervezas_botella_stella_artois":             "/cervezas/StellaArtois.jpeg",            // Stella Artois
   "cervezas_botella_carlsberg":                 "/cervezas/Calsberg.jpeg",                // Carlsberg
+  "cervezas_botella_budvar_budejovick":         "/cervezas/BudvarBudejovick.jpg",         // Budvar. Budejovick
+  "cervezas_botella_kronenbourg":               "/cervezas/Kronenbourg.jpg",              // Kronenbourg
   "cervezas_botella_warsteiner":                "/cervezas/Wasteiner.jpeg",               // Warsteiner
 
   // ── PORTER Y STOUT ─────────────────────────────────────────────────────────
@@ -122,6 +132,7 @@ const BEER_IMAGES = {
   // ── CERVEZAS SIN ALCOHOL ───────────────────────────────────────────────────
   "cervezas_sin_alcohol_clausthaler":               "/cervezas/Clausthaler.jpg",               // Clausthaler
   "cervezas_sin_alcohol_corona_0_0":                "/cervezas/Corona00.jpg",                  // Corona 0,0
+  "cervezas_sin_alcohol_heineken_0_0":              "/cervezas/Heineken00.jpg",                // Heineken 0,0
   "cervezas_sin_alcohol_mahou_0_0_tostada":         "/cervezas/Mahoutostada00.jpg",            // Mahou 0,0 Tostada
   "cervezas_sin_alcohol_super_bock_stout":          "/cervezas/Superbocksinalcohol.jpg",       // Super Bock Stout 0,0
   "cervezas_sin_alcohol_kopparberg_fresa_y_lima":   "/cervezas/Kopparbergsinalcohol.jpg",      // Kopparberg Fresa y Lima 0,0
@@ -133,14 +144,226 @@ const BEER_IMAGES = {
   "sidras_ladron_de_manzanas":                      "/cervezas/Ladrondemanzanas.jpg",          // Ladrón de Manzanas
   "sidras_magners":                                 "/cervezas/magners.jpg",                   // Magners
 };
-const BEER_CATALOG = [
+const BASE_BEER_CATALOG = [
   ...getBottleBeerCatalog(),
   ...getDrinkCatalog("CERVEZAS SIN GLUTEN",  "cervezas_sin_gluten"),
   ...getDrinkCatalog("CERVEZAS SIN ALCOHOL", "cervezas_sin_alcohol"),
   ...getDrinkCatalog("SIDRAS",               "sidras"),
-]
-  .filter((beer) => BEER_IMAGES[beer.id])
-  .map((beer) => ({ ...beer, img: BEER_IMAGES[beer.id] }));
+];
+
+const SHEET_SECTION_ID_ALIASES = {
+  cervezas_de_botella: "cervezas_botella",
+  cervezas_de_barril: "cervezas_barril",
+  cervezas_sin_gluten: "cervezas_sin_gluten",
+  cervezas_sin_alcohol: "cervezas_sin_alcohol",
+  cervezas_lambic_y_frutas: "cervezas_frutas",
+  licores_cubatas_otros: "licores"
+};
+
+const SHEET_CATALOG_SECTION_IDS = new Set([
+  "cervezas_botella",
+  "cervezas_sin_gluten",
+  "cervezas_sin_alcohol",
+  "sidras"
+]);
+
+const DEFAULT_SHEET_GROUP_LABELS = {
+  es: "Otras",
+  en: "Other",
+  fr: "Autres",
+  de: "Andere"
+};
+
+const SHEET_SERVING_LABELS = {
+  glass: { es: "Caña", en: "Glass", fr: "Verre", de: "Glas" },
+  mug: { es: "Jarra", en: "Mug", fr: "Chope", de: "Krug" },
+  cup: { es: "Copa", en: "Cup", fr: "Coupe", de: "Kelch" },
+  shot: { es: "Chupito", en: "Shot", fr: "Shot", de: "Schnaps" }
+};
+
+const DEFAULT_SHEET_BEER_IMAGE = "/logo_bwk.png";
+const getAllergenLabel = (code) => ALLERGEN_LABEL_OVERRIDES[code] || allergenMeta[code]?.label || code;
+
+const getSheetValue = (row, ...keys) => {
+  for (const key of keys) {
+    const normalizedKey = normalizeKey(key);
+    const value = row?.[normalizedKey];
+    if (value === undefined || value === null) continue;
+    const text = String(value).trim();
+    if (text) return text;
+  }
+  return "";
+};
+
+const parseSheetNumber = (value) => {
+  if (value === null || value === undefined) return null;
+  const text = String(value).trim();
+  if (!text) return null;
+  const normalized = text.replace(/\s+/g, "").replace(",", ".");
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : null;
+};
+
+const getSheetSectionId = (row) => {
+  const rawSectionId = getSheetValue(
+    row,
+    "seccion_id",
+    "section_id",
+    "seccion",
+    "section",
+    "menu_section",
+    "menu"
+  );
+  const normalized = normalizeKey(rawSectionId);
+  return SHEET_SECTION_ID_ALIASES[normalized] || normalized;
+};
+
+const buildSheetRowId = (row) => {
+  const explicitId = getSheetValue(row, "id");
+  if (explicitId) return explicitId;
+
+  const sectionId = getSheetSectionId(row);
+  const name = getSheetValue(row, "nombre", "name");
+  if (!sectionId || !name) return "";
+  return `${sectionId}_${normalizeKey(name)}`;
+};
+
+const isSheetRowAvailable = (row) =>
+  getSheetValue(row, "disponible", "available").toUpperCase() !== "NO";
+
+const isSheetRowRecommended = (row) =>
+  getSheetValue(row, "recomendacion", "recommended").toUpperCase() === "SI";
+
+const isSheetRowJuernesPromo = (row) =>
+  getSheetValue(row, "promo_juernes", "promo_huernes", "juernes", "huernes").toUpperCase() === "SI";
+
+const getSheetRowGroupName = (row, lang) =>
+  getSheetValue(row, "categoria", "category", "grupo", "group") ||
+  DEFAULT_SHEET_GROUP_LABELS[lang] ||
+  DEFAULT_SHEET_GROUP_LABELS.es;
+
+const getSheetRowNote = (row) =>
+  getSheetValue(row, "descripcion", "description", "nota", "note") || null;
+
+const getSheetRowImage = (row) =>
+  getSheetValue(row, "imagen", "image", "img", "foto", "photo", "image_url") || null;
+
+const getCatalogMatchKey = (sectionId, name) => {
+  const normalizedSectionId = normalizeKey(sectionId);
+  const normalizedName = normalizeKey(name);
+  if (!normalizedSectionId || !normalizedName) return "";
+  return `${normalizedSectionId}::${normalizedName}`;
+};
+
+const getSheetRowMatchKey = (row) =>
+  getCatalogMatchKey(getSheetSectionId(row), getSheetValue(row, "nombre", "name"));
+
+const getBeerMatchKey = (beer) =>
+  getCatalogMatchKey(beer?.menuSection, beer?.name);
+
+const formatSheetRowPrice = (row, lang) => {
+  const directPrice = parseSheetNumber(getSheetValue(row, "precio", "price"));
+  if (directPrice !== null) return directPrice;
+
+  const labels = SHEET_SERVING_LABELS;
+  const parts = [
+    {
+      label: labels.glass[lang] || labels.glass.es,
+      value: parseSheetNumber(getSheetValue(row, "precio_cana_33cl", "precio_cana", "price_glass"))
+    },
+    {
+      label: labels.mug[lang] || labels.mug.es,
+      value: parseSheetNumber(getSheetValue(row, "precio_jarra_50cl", "precio_jarra", "price_mug"))
+    },
+    {
+      label: labels.cup[lang] || labels.cup.es,
+      value: parseSheetNumber(getSheetValue(row, "precio_copa", "price_cup"))
+    },
+    {
+      label: labels.shot[lang] || labels.shot.es,
+      value: parseSheetNumber(getSheetValue(row, "precio_chupito", "price_shot"))
+    }
+  ].filter((part) => part.value !== null);
+
+  if (parts.length === 0) return null;
+
+  return parts
+    .map((part) => `${part.label}: ${part.value.toFixed(2)} \u20AC`)
+    .join(" / ");
+};
+
+const buildSheetMenuItem = (row, lang) => ({
+  id: buildSheetRowId(row),
+  name: getSheetValue(row, "nombre", "name") || buildSheetRowId(row),
+  price: formatSheetRowPrice(row, lang),
+  note: getSheetRowNote(row),
+  allergens: []
+});
+
+const mergeSheetRowsIntoSection = (section, sheetRows, lang) => {
+  const rowsForSection = sheetRows.filter((row) => getSheetSectionId(row) === section.id);
+  if (rowsForSection.length === 0) return section;
+
+  const existingIds = new Set(section.items.map((item) => item.id).filter(Boolean));
+  const existingMatchKeys = new Set(
+    section.items
+      .map((item) => getCatalogMatchKey(section.id, item.name))
+      .filter(Boolean)
+  );
+
+  if (section.groups && section.groups.length > 0) {
+    const groups = section.groups.map((group) => ({
+      ...group,
+      items: [...group.items]
+    }));
+    const groupIndexByKey = new Map(
+      groups.map((group, index) => [normalizeKey(group.category) || `group_${index + 1}`, index])
+    );
+
+    rowsForSection.forEach((row) => {
+      const item = buildSheetMenuItem(row, lang);
+      const itemMatchKey = getCatalogMatchKey(section.id, item.name);
+      if (!item.id || existingIds.has(item.id) || (itemMatchKey && existingMatchKeys.has(itemMatchKey))) return;
+
+      const groupName = getSheetRowGroupName(row, lang);
+      const groupKey = normalizeKey(groupName) || `group_${groups.length + 1}`;
+
+      if (!groupIndexByKey.has(groupKey)) {
+        groupIndexByKey.set(groupKey, groups.length);
+        groups.push({
+          id: groupKey,
+          category: groupName,
+          items: []
+        });
+      }
+
+      groups[groupIndexByKey.get(groupKey)].items.push(item);
+      existingIds.add(item.id);
+      if (itemMatchKey) existingMatchKeys.add(itemMatchKey);
+    });
+
+    return {
+      ...section,
+      groups,
+      items: groups.flatMap((group) => group.items)
+    };
+  }
+
+  const items = [...section.items];
+  rowsForSection.forEach((row) => {
+    const item = buildSheetMenuItem(row, lang);
+    const itemMatchKey = getCatalogMatchKey(section.id, item.name);
+    if (!item.id || existingIds.has(item.id) || (itemMatchKey && existingMatchKeys.has(itemMatchKey))) return;
+    items.push(item);
+    existingIds.add(item.id);
+    if (itemMatchKey) existingMatchKeys.add(itemMatchKey);
+  });
+
+  return {
+    ...section,
+    items
+  };
+};
 
 const getWeekSeed = () => {
   const now = new Date();
@@ -203,6 +426,7 @@ function App() {
   const [showAllergens, setShowAllergens] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [sheetOverrides, setSheetOverrides] = useState({});
+  const [sheetRows, setSheetRows] = useState([]);
   const [sheetLoaded, setSheetLoaded] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
 
@@ -221,6 +445,124 @@ function App() {
   const selectedLanguage = languageOptions.find((option) => option.code === lang) || languageOptions[0];
   const localizedMenuSections = useMemo(() => getMenuSections(lang), [lang]);
   const localizedCompleteMenus = useMemo(() => getCompleteMenus(lang), [lang]);
+  const sheetRowsByMatchKey = useMemo(() => {
+    const map = new Map();
+    sheetRows.forEach((row) => {
+      const matchKey = getSheetRowMatchKey(row);
+      if (matchKey && !map.has(matchKey)) map.set(matchKey, row);
+    });
+    return map;
+  }, [sheetRows]);
+  const baseBeerImagesByMatchKey = useMemo(() => {
+    const map = new Map();
+    BASE_BEER_CATALOG.forEach((beer) => {
+      const matchKey = getBeerMatchKey(beer);
+      const image = BEER_IMAGES[beer.id];
+      if (matchKey && image && !map.has(matchKey)) map.set(matchKey, image);
+    });
+    return map;
+  }, []);
+  const homeEvents = useMemo(() => {
+    const fallbackEvents = t.events || [];
+    const juernesPromoBeers = sheetRows
+      .filter(
+        (row) =>
+          getSheetSectionId(row) === "cervezas_barril" &&
+          isSheetRowAvailable(row) &&
+          isSheetRowJuernesPromo(row)
+      )
+      .map((row) => getSheetValue(row, "nombre", "name"))
+      .filter(Boolean);
+
+    if (juernesPromoBeers.length === 0) return fallbackEvents;
+
+    return [
+      {
+        day: t.juernesPromoDay || "Jueves",
+        title: t.juernesPromoTitle || "Jueves de pintas",
+        text: [
+          t.juernesPromoIntro || "Pintas a 3\u20AC de 18:00 a 24:00.",
+          juernesPromoBeers.join(" \u00b7 "),
+          t.juernesPromoOutro || "\u00a1Es juernes, se brinda en Bierwinkel!"
+        ].join("\n")
+      },
+      ...fallbackEvents.slice(1)
+    ];
+  }, [sheetRows, t]);
+  const beerCatalog = useMemo(() => {
+    const catalog = [];
+    const seenIds = new Set();
+    const seenMatchKeys = new Set();
+
+    const addCatalogBeer = (beer, row, isSheetOnly = false) => {
+      const id = beer.id || buildSheetRowId(row);
+      const name = beer.name || getSheetValue(row, "nombre", "name") || id;
+      const menuSection = beer.menuSection || getSheetSectionId(row);
+      const matchKey = getCatalogMatchKey(menuSection, name);
+      if (!id || seenIds.has(id) || (matchKey && seenMatchKeys.has(matchKey))) return;
+      if (row && !isSheetRowAvailable(row)) return;
+
+      const image =
+        getSheetRowImage(row) ||
+        BEER_IMAGES[id] ||
+        (matchKey ? baseBeerImagesByMatchKey.get(matchKey) : null) ||
+        (isSheetOnly ? DEFAULT_SHEET_BEER_IMAGE : null);
+      if (!image) return;
+
+      catalog.push({
+        ...beer,
+        id,
+        name,
+        categoria: beer.categoria || getSheetValue(row, "categoria", "category", "grupo", "group") || "",
+        menuSection,
+        descripcion: beer.descripcion || getSheetRowNote(row),
+        origen: beer.origen || getSheetValue(row, "origen", "origin") || null,
+        graduacion: beer.graduacion || getSheetValue(row, "graduacion", "abv", "grado") || null,
+        precio: beer.precio ?? parseSheetNumber(getSheetValue(row, "precio", "price")),
+        img: image
+      });
+      seenIds.add(id);
+      if (matchKey) seenMatchKeys.add(matchKey);
+    };
+
+    BASE_BEER_CATALOG.forEach((beer) => {
+      const matchKey = getBeerMatchKey(beer);
+      const row = sheetOverrides[beer.id] || (matchKey ? sheetRowsByMatchKey.get(matchKey) : null);
+      addCatalogBeer(beer, row);
+    });
+
+    sheetRows.forEach((row) => {
+      const sectionId = getSheetSectionId(row);
+      const id = buildSheetRowId(row);
+      const name = getSheetValue(row, "nombre", "name") || id;
+      const matchKey = getCatalogMatchKey(sectionId, name);
+      if (
+        !SHEET_CATALOG_SECTION_IDS.has(sectionId) ||
+        !id ||
+        seenIds.has(id) ||
+        (matchKey && seenMatchKeys.has(matchKey))
+      ) {
+        return;
+      }
+
+      addCatalogBeer(
+        {
+          id,
+          name,
+          categoria: getSheetValue(row, "categoria", "category", "grupo", "group") || "",
+          menuSection: sectionId,
+          descripcion: getSheetRowNote(row),
+          origen: getSheetValue(row, "origen", "origin") || null,
+          graduacion: getSheetValue(row, "graduacion", "abv", "grado") || null,
+          precio: parseSheetNumber(getSheetValue(row, "precio", "price"))
+        },
+        row,
+        true
+      );
+    });
+
+    return catalog;
+  }, [baseBeerImagesByMatchKey, sheetOverrides, sheetRows, sheetRowsByMatchKey]);
 
   const filteredMenuSections = useMemo(() => {
     if (menuType === "menus") return [];
@@ -235,35 +577,52 @@ function App() {
       sections = localizedMenuSections.filter((section) => section.type === "drink");
     }
 
+    if (sheetRows.length > 0) {
+      sections = sections.map((section) => mergeSheetRowsIntoSection(section, sheetRows, lang));
+    }
+
     if (Object.keys(sheetOverrides).length === 0) return sections;
 
-    const applyItem = (item) => {
-      const ov = sheetOverrides[item.id];
+    const applyItem = (sectionId, item) => {
+      const matchKey = getCatalogMatchKey(sectionId, item.name);
+      const ov = sheetOverrides[item.id] || (matchKey ? sheetRowsByMatchKey.get(matchKey) : null);
       if (!ov) return item;
-      if ((ov.disponible || "").toUpperCase() === "NO") return null;
-      const price = parseFloat((ov.precio || "").replace(",", "."));
-      return { ...item, price: isNaN(price) ? item.price : price };
+      if (!isSheetRowAvailable(ov)) return null;
+
+      const price = formatSheetRowPrice(ov, lang);
+      const note = getSheetRowNote(ov);
+
+      return {
+        ...item,
+        price: price ?? item.price,
+        note: note || item.note
+      };
     };
 
     return sections.map((section) => {
       if (section.groups) {
         const newGroups = section.groups
-          .map((group) => ({ ...group, items: group.items.map(applyItem).filter(Boolean) }))
+          .map((group) => ({
+            ...group,
+            items: group.items.map((item) => applyItem(section.id, item)).filter(Boolean)
+          }))
           .filter((g) => g.items.length > 0);
         return { ...section, groups: newGroups, items: newGroups.flatMap((g) => g.items) };
       }
-      return { ...section, items: section.items.map(applyItem).filter(Boolean) };
+      return { ...section, items: section.items.map((item) => applyItem(section.id, item)).filter(Boolean) };
     });
-  }, [localizedMenuSections, menuType, sheetOverrides]);
+  }, [lang, localizedMenuSections, menuType, sheetOverrides, sheetRows, sheetRowsByMatchKey]);
 
   const weeklyBeers = useMemo(() => {
     if (!sheetLoaded) return [];
-    const featured = BEER_CATALOG.filter(
-      (beer) => (sheetOverrides[beer.id]?.recomendacion || "").toUpperCase() === "SI"
-    );
+    const featured = beerCatalog.filter((beer) => {
+      const matchKey = getBeerMatchKey(beer);
+      const row = sheetOverrides[beer.id] || (matchKey ? sheetRowsByMatchKey.get(matchKey) : null);
+      return isSheetRowRecommended(row);
+    });
     if (featured.length > 0) return featured.slice(0, 5);
-    return seededShuffle(BEER_CATALOG, getWeekSeed()).slice(0, 5);
-  }, [sheetOverrides, sheetLoaded]);
+    return seededShuffle(beerCatalog, getWeekSeed()).slice(0, 5);
+  }, [beerCatalog, sheetOverrides, sheetLoaded, sheetRowsByMatchKey]);
 
   const formatMenuPrice = (price) => {
     if (!price) return "";
@@ -396,6 +755,8 @@ function App() {
 
     const fallback = (reason) => {
       console.log("[Sheet] fallback activado:", reason);
+      setSheetOverrides({});
+      setSheetRows([]);
       setSheetLoaded(true);
     };
 
@@ -432,19 +793,32 @@ function App() {
           fields.push(cur.trim());
           return fields;
         };
-        const headers = parseCSVLine(lines[0]).map((h) => h.toLowerCase());
-        const idIdx = headers.indexOf("id");
-        if (idIdx === -1) { fallback("no se encuentra columna 'id' en el CSV"); return; }
+        const headers = parseCSVLine(lines[0]).map((h) => normalizeKey(h));
+        const hasIdColumn = headers.includes("id");
+        const hasNameColumn = headers.includes("nombre") || headers.includes("name");
+        const hasSectionColumn =
+          headers.includes("seccion_id") ||
+          headers.includes("section_id") ||
+          headers.includes("seccion") ||
+          headers.includes("section");
+
+        if (!hasIdColumn && !(hasNameColumn && hasSectionColumn)) {
+          fallback("faltan columnas: usa 'id' o bien 'seccion_id' + 'nombre'");
+          return;
+        }
+
         const map = {};
         for (let i = 1; i < lines.length; i++) {
           const cols = parseCSVLine(lines[i]);
-          const id = cols[idIdx];
-          if (!id) continue;
           const obj = {};
           headers.forEach((h, j) => { obj[h] = cols[j] ?? ""; });
+          const id = buildSheetRowId(obj);
+          if (!id) continue;
+          obj.id = id;
           map[id] = obj;
         }
         setSheetOverrides(map);
+        setSheetRows(Object.values(map));
         setSheetLoaded(true);
       })
       .catch((e) => fallback("error fetch: " + e.message));
@@ -573,10 +947,11 @@ function App() {
                 <h2>{t.wheatBeersTitle}</h2>
               </div>
               <div
-                className="beer-album-grid beer-album-grid--centered"
+                className={`beer-album-grid beer-album-grid--centered beer-album-grid--weekly${
+                  weeklyBeers.length > 0 && weeklyBeers.length < 5 ? " beer-album-grid--weekly-compact" : ""
+                }`}
                 style={{
-                  gridTemplateColumns: `repeat(${weeklyBeers.length}, 1fr)`,
-                  width: `min(${weeklyBeers.length * 220}px, 100%)`,
+                  "--weekly-columns": Math.max(weeklyBeers.length, 1),
                 }}
               >
                 {weeklyBeers.map((beer) => (
@@ -607,8 +982,8 @@ function App() {
                 <p className="eyebrow">{t.eventsEyebrow}</p>
                 <h2>{t.eventsTitle}</h2>
               </div>
-              <div className={`event-list${t.events.length <= 2 ? " event-list--centered" : ""}`}>
-                {t.events.map((event) => (
+              <div className={`event-list${homeEvents.length <= 2 ? " event-list--centered" : ""}`}>
+                {homeEvents.map((event) => (
                   <article className="event-item" key={event.title}>
                     <p className="event-date">{event.day}</p>
                     <h3>{event.title}</h3>
@@ -743,14 +1118,14 @@ function App() {
                                   {showAllergens && Array.isArray(item.allergens) && item.allergens.length > 0 ? (
                                     <div className="allergen-icons-row">
                                       {item.allergens
-                                        .filter((code) => allergenMeta[code])
+                                        .filter((code) => VISIBLE_ALLERGEN_CODES.includes(code) && allergenMeta[code])
                                         .map((code) => (
                                           <img
                                             key={`${group.id}-${item.id || item.name}-${code}`}
                                             className="allergen-icon-img"
                                             src={allergenMeta[code].img}
-                                            title={allergenMeta[code].label}
-                                            alt={allergenMeta[code].label}
+                                            title={getAllergenLabel(code)}
+                                            alt={getAllergenLabel(code)}
                                           />
                                         ))}
                                     </div>
@@ -774,14 +1149,14 @@ function App() {
                               {showAllergens && Array.isArray(item.allergens) && item.allergens.length > 0 ? (
                                 <div className="allergen-icons-row">
                                   {item.allergens
-                                    .filter((code) => allergenMeta[code])
+                                    .filter((code) => VISIBLE_ALLERGEN_CODES.includes(code) && allergenMeta[code])
                                     .map((code) => (
                                       <img
                                         key={`${section.id || section.category}-${item.id || item.name}-${code}`}
                                         className="allergen-icon-img"
                                         src={allergenMeta[code].img}
-                                        title={allergenMeta[code].label}
-                                        alt={allergenMeta[code].label}
+                                        title={getAllergenLabel(code)}
+                                        alt={getAllergenLabel(code)}
                                       />
                                     ))}
                                 </div>
@@ -828,17 +1203,20 @@ function App() {
               <>
                 {showAllergens ? (
                   <div className="allergen-legend">
-                    {Object.entries(allergenMeta).map(([code, meta]) => (
-                      <span className="allergen-pill" key={code}>
-                        <img
-                          className="allergen-icon-img"
-                          src={meta.img}
-                          alt={meta.label}
-                          aria-hidden="true"
-                        />
-                        {meta.label}
-                      </span>
-                    ))}
+                    {VISIBLE_ALLERGEN_CODES.filter((code) => allergenMeta[code]).map((code) => {
+                      const meta = allergenMeta[code];
+                      return (
+                        <span className="allergen-pill" key={code}>
+                          <img
+                            className="allergen-icon-img"
+                            src={meta.img}
+                            alt={getAllergenLabel(code)}
+                            aria-hidden="true"
+                          />
+                          {getAllergenLabel(code)}
+                        </span>
+                      );
+                    })}
                   </div>
                 ) : null}
 
@@ -874,7 +1252,7 @@ function App() {
               <p>{t.albumText}</p>
             </div>
             <div className="beer-album-grid">
-              {BEER_CATALOG.map((beer) => (
+              {beerCatalog.map((beer) => (
                 <article
                   className="beer-album-card"
                   key={beer.id}

@@ -626,6 +626,76 @@
               }
             },
             {
+              "nombre": "La Cuvee",
+              "descripcion": "Cerveza belga aromatizada. Tipo Ale.",
+              "origen": "Belga",
+              "graduacion": "7°",
+              "precios": {
+                "cana_33cl": 3.90,
+                "jarra_50cl": 4.90
+              }
+            },
+            {
+              "nombre": "Martin's IPA",
+              "descripcion": "Cerveza IPA al mejor estilo belga.",
+              "origen": "Belga",
+              "graduacion": "6.5°",
+              "precios": {
+                "cana_33cl": 3.80,
+                "jarra_50cl": 4.80
+              }
+            },
+            {
+              "nombre": "Chimay Triple",
+              "descripcion": "Trapense de triple fermentación. Color dorado.",
+              "origen": "Belga",
+              "graduacion": "8°",
+              "precios": {
+                "cana_33cl": 3.90,
+                "jarra_50cl": 4.90
+              }
+            },
+            {
+              "nombre": "Duvel 666",
+              "descripcion": "Ligera y aromatizada.",
+              "origen": "Belga",
+              "graduacion": "6.66°",
+              "precios": {
+                "cana_33cl": 3.90,
+                "jarra_50cl": 4.90
+              }
+            },
+            {
+              "nombre": "La Chouffe",
+              "descripcion": "Aromatizada y cítrica.",
+              "origen": "Belga",
+              "graduacion": "8°",
+              "precios": {
+                "cana_33cl": 4.30,
+                "jarra_50cl": 5.50
+              }
+            },
+            {
+              "nombre": "Paix Dieu",
+              "descripcion": "Cerveza Tipo Ale de alta fermentación.",
+              "origen": "Belga",
+              "graduacion": "10°",
+              "precios": {
+                "cana_33cl": 4.30,
+                "jarra_50cl": 5.40
+              }
+            },
+            {
+              "nombre": "Waterloo Strong Dark",
+              "descripcion": "Cerveza de abadía. Caramelizada oscura y alta fermentación.",
+              "origen": "Belga",
+              "graduacion": "8°",
+              "precios": {
+                "cana_33cl": 3.90,
+                "jarra_50cl": 4.90
+              }
+            },
+            {
               "nombre": "Gordon Finest Gold",
               "descripcion": "Rubia fuerte. Escocesa. 10°",
               "origen": "Escocesa",

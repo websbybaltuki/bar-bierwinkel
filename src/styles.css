@@ -1162,6 +1162,16 @@ iframe {
   justify-content: center;
 }
 
+.beer-album-grid--weekly {
+  width: min(1100px, 100%);
+}
+
+.beer-album-grid--weekly-compact {
+  grid-template-columns: repeat(var(--weekly-columns, 5), minmax(0, 200px));
+  width: fit-content;
+  max-width: 100%;
+}
+
 .beer-album-card {
   background: var(--surface);
   border: 1px solid rgba(255, 210, 135, 0.18);
@@ -1190,9 +1200,10 @@ iframe {
 }
 
 .beer-album-img-wrap img {
-  max-height: 100%;
-  max-width: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  object-position: center bottom;
   transition: transform 0.3s ease;
 }
 
@@ -1278,6 +1289,11 @@ iframe {
   .beer-album-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .beer-album-grid--weekly-compact {
+    width: min(100%, 720px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -1303,6 +1319,11 @@ iframe {
 
   .beer-album-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .beer-album-grid--weekly-compact {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .beer-album-img-wrap {
