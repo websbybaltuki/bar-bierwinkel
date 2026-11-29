@@ -224,9 +224,17 @@ body {
   display: inline-block;
 }
 
+/* Pie siempre abajo aunque la página sea corta */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 main {
   width: min(1200px, 92vw);
   margin: 0 auto;
+  flex: 1 0 auto;
 }
 
 .page-shell {
@@ -584,12 +592,26 @@ iframe {
   justify-content: center;
 }
 
+/* Palabras largas (alemán: "Erfrischungsgetränke") no deben ensanchar la columna en móvil */
+.menu-sections-grid > * {
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Número impar de secciones: la última (p. ej. Postres) centrada en vez de huérfana a la izquierda */
+.menu-sections-grid:not(.single-item) > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 0.5rem);
+}
+
 .complete-menus-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
   margin: 0 auto 1.2rem;
-  width: min(1100px, 100%);
+  width: min(1200px, 100%);
 }
 
 .menu-section-card {
@@ -636,10 +658,145 @@ iframe {
   font-weight: 500;
 }
 
-.complete-menu-block li small {
+.complete-menu-block li small,
+.complete-menu-shared-note {
   display: block;
   color: var(--muted);
   margin-top: 0.16rem;
+}
+
+.complete-menu-shared-note {
+  margin-top: 0.45rem;
+  font-style: italic;
+}
+
+/* Barra de secciones (carta) y filtros (álbum): fija bajo la cabecera, desliza en horizontal si no cabe */
+.menu-jump {
+  position: sticky;
+  top: var(--header-h, 80px);
+  z-index: 5;
+  display: flex;
+  gap: 0.45rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 1rem;
+  padding: 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 999px;
+  background: #2b180e;
+  border: 1px solid rgba(255, 214, 145, 0.22);
+  box-shadow: 0 8px 20px rgba(20, 9, 3, 0.45);
+}
+
+.menu-jump::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-jump-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: rgba(255, 224, 176, 0.08);
+  border: 1px solid rgba(255, 214, 145, 0.3);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+}
+
+.menu-jump-btn:hover,
+.menu-jump-btn.active {
+  color: #3a1f0d;
+  background: linear-gradient(135deg, #f0a522, #ffca5b);
+  border-color: transparent;
+}
+
+/* Filtros del álbum: mismo formato que la etiqueta de las tarjetas; en escritorio caben en varias líneas */
+.album-filter {
+  flex-wrap: wrap;
+  justify-content: center;
+  border-radius: 22px;
+}
+
+.album-filter .menu-jump-btn {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.6px;
+}
+
+.menu-section-card,
+.menu-subgroup {
+  scroll-margin-top: calc(var(--header-h, 80px) + 70px);
+}
+
+.menu-item-list li.menu-item-flash {
+  border-radius: 10px;
+  animation: menu-item-flash 2.4s ease;
+}
+
+@keyframes menu-item-flash {
+  0%,
+  60% {
+    background: rgba(240, 165, 34, 0.28);
+    box-shadow: 0 0 0 6px rgba(240, 165, 34, 0.28);
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+/* Franja de platos en la portada */
+.food-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.food-card {
+  width: 200px;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.6rem 0.6rem 0.8rem;
+  font: inherit;
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid rgba(255, 210, 135, 0.18);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-3px);
+}
+
+.food-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 82%;
+  border-radius: 12px;
+}
+
+.food-card-name {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.food-card-price {
+  color: var(--brand-soft);
+  font-weight: 600;
+}
+
+.food-strip-cta {
+  margin-top: 1.4rem;
 }
 
 .menu-section-card h3 {
@@ -723,6 +880,40 @@ iframe {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   text-align: left;
+}
+
+.menu-item-list li:has(.menu-item-photo) {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  column-gap: 0.8rem;
+}
+
+.menu-item-list li:has(.menu-item-photo) > * {
+  grid-column: 2;
+}
+
+.menu-item-list li > .menu-item-photo {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+}
+
+.menu-item-photo img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  /* ponytail: las fotos son verticales con el plato abajo; si llega una foto con el plato arriba, encuadre por id */
+  object-position: 50% 82%;
+  border-radius: 10px;
+  display: block;
+}
+
+.home-video {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .menu-item-row {
@@ -1250,11 +1441,11 @@ iframe {
   .main-nav {
     display: none;
     position: absolute;
-    top: 62px;
+    top: 100%;
     left: 0;
     right: 0;
     padding: 1rem;
-    background: rgba(43, 24, 14, 0.97);
+    background: #2b180e;
     border-bottom: 1px solid rgba(255, 214, 145, 0.2);
   }
 
@@ -1267,7 +1458,6 @@ iframe {
     display: block;
   }
 
-  .hero-stats,
   .history-grid,
   .beer-grid,
   .event-list,
@@ -1282,8 +1472,10 @@ iframe {
     grid-template-columns: repeat(2, minmax(0, 420px));
   }
 
+  /* 3 menús: en 2 columnas el último quedaría huérfano */
   .complete-menus-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    width: min(640px, 100%);
   }
 
   .beer-album-grid {
@@ -1297,12 +1489,26 @@ iframe {
 }
 
 @media (max-width: 640px) {
+  /* Cabecera en una sola fila: logo | idioma | menú */
   .site-header {
-    flex-wrap: wrap;
-    gap: 0.7rem;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem;
   }
 
-  .hero-stats,
+  .site-header .logo {
+    font-size: 1.6rem;
+    margin-right: auto;
+  }
+
+  .menu-toggle {
+    order: 3;
+  }
+
+  .lang-dropdown-trigger {
+    min-width: 0;
+    padding: 0.35rem 0.65rem;
+  }
+
   .history-grid,
   .beer-grid,
   .event-list,
@@ -1311,6 +1517,44 @@ iframe {
   .insta-embed-grid,
   .menu-sections-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Las 3 cifras en una fila en vez de ocupar una pantalla entera */
+  .hero-stats {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .hero-stats article {
+    padding: 0.7rem 0.4rem;
+  }
+
+  .hero-stats strong {
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+
+  .hero-stats span {
+    display: block;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .food-strip {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -4vw;
+    padding: 0 4vw 0.5rem;
+  }
+
+  .food-card {
+    flex: 0 0 62%;
+    width: auto;
+    scroll-snap-align: center;
   }
 
   .complete-menus-grid {
@@ -1345,6 +1589,21 @@ iframe {
     font-size: 0.92rem;
   }
 
+  .menu-type-btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .menu-sections-grid:not(.single-item) > :last-child:nth-child(odd) {
+    width: auto;
+    justify-self: stretch;
+  }
+
+  .album-filter {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    border-radius: 999px;
+  }
+
   .site-footer {
     justify-content: center;
     text-align: center;
@@ -1377,4 +1636,142 @@ iframe {
   .menu-type-switch {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Cervezas de Navidad ─────────────────────────────── */
+.xmas-section {
+  --xmas-red: #c8242f;
+  --xmas-green: #1f7a4a;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 1.5rem;
+  padding: 3.2rem 1.2rem 2.6rem;
+  border-radius: calc(var(--radius) * 1.4);
+  border: 1px solid rgba(255, 217, 135, 0.25);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(200, 36, 47, 0.35), transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(31, 122, 74, 0.4), transparent 55%),
+    linear-gradient(180deg, #2a1410, #1c120d);
+}
+
+/* Nieve: dos capas de copos (puro CSS) a distinta velocidad */
+.xmas-section::before,
+.xmas-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 90px 120px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 150px 60px, #fff 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 60px 170px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 180px 190px, #fff 50%, transparent 51%);
+  background-size: 200px 200px;
+  opacity: 0.55;
+  animation: xmas-snow 14s linear infinite;
+}
+
+.xmas-section::after {
+  background-size: 320px 320px;
+  opacity: 0.35;
+  filter: blur(1px);
+  animation: xmas-snow-far 22s linear infinite;
+}
+
+@keyframes xmas-snow {
+  from { background-position: 0 0; }
+  to { background-position: 40px 400px; }
+}
+
+@keyframes xmas-snow-far {
+  from { background-position: 0 0; }
+  to { background-position: -64px 640px; }
+}
+
+/* Guirnalda de luces */
+.xmas-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background:
+    radial-gradient(circle, var(--xmas-red) 4px, transparent 5px) 0 4px / 54px 16px repeat-x,
+    radial-gradient(circle, #3ddc84 4px, transparent 5px) 18px 4px / 54px 16px repeat-x,
+    radial-gradient(circle, var(--brand-soft) 4px, transparent 5px) 36px 4px / 54px 16px repeat-x;
+  border-top: 2px solid rgba(255, 243, 222, 0.25);
+  animation: xmas-twinkle 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-twinkle {
+  from { filter: brightness(0.7) drop-shadow(0 0 2px rgba(255, 217, 135, 0.3)); }
+  to { filter: brightness(1.3) drop-shadow(0 0 8px rgba(255, 217, 135, 0.8)); }
+}
+
+.xmas-section h2 {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.04em;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255, 217, 135, 0.45);
+}
+
+.xmas-section h2::before,
+.xmas-section h2::after {
+  content: "❄";
+  font-size: 0.55em;
+  color: var(--brand-soft);
+  vertical-align: middle;
+  margin: 0 0.5em;
+}
+
+.xmas-intro {
+  margin: 0.6rem auto 0;
+}
+
+.xmas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1.2rem;
+  width: min(1180px, 100%);
+  margin: 1.8rem auto 0;
+}
+
+/* Misma tarjeta que el resto de cervezas (.beer-album-card), con acento navideño */
+.xmas-card {
+  background: rgba(20, 12, 9, 0.72);
+  border-bottom: 3px solid var(--xmas-green);
+}
+
+.xmas-card:hover {
+  box-shadow: var(--shadow), 0 0 24px rgba(200, 36, 47, 0.35);
+}
+
+.xmas-desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .xmas-section { padding: 2.6rem 0.75rem 2rem; }
+  .xmas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-section::before,
+  .xmas-section::after,
+  .xmas-lights { animation: none; }
+}
+
+.nav-link-xmas {
+  color: #ff8a8a;
+}
+
+#navidad {
+  scroll-margin-top: calc(var(--header-h, 80px) + 0.5rem);
 }

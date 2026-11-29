@@ -4,8 +4,110 @@
       "menu": "CERVEZAS DE BOTELLA",
       "categorias": [
         {
+          "nombre": "CERVEZAS DE NAVIDAD",
+          "productos": [
+            {
+              "nombre": "Val-Dieu Noël",
+              "descripcion": "Cerveza ámbar con notas de caramelo, maltas tostadas y frutos secos. Suave y ligeramente afrutada. 7°",
+              "graduacion": "7°"
+            },
+            {
+              "nombre": "Fort Lapin Snowlapin",
+              "descripcion": "Cerveza de invierno intensa y especiada, con notas cálidas y un sabor equilibrado. 9°",
+              "graduacion": "9°"
+            },
+            {
+              "nombre": "Circus Winter Ale",
+              "descripcion": "Cerveza intensa y especiada, con aromas que recuerdan al pan de jengibre. 10°",
+              "graduacion": "10°"
+            },
+            {
+              "nombre": "Grelotte",
+              "descripcion": "Cerveza navideña elaborada con cuatro tipos de malta, de sabor maltoso y carácter dulce. 9°",
+              "graduacion": "9°"
+            },
+            {
+              "nombre": "Tête de Mort X-Mas",
+              "descripcion": "Cerveza navideña intensa, con notas de caramelo, frutas y especias. 8,1°",
+              "graduacion": "8.1°"
+            },
+            {
+              "nombre": "Blanche des Neiges",
+              "descripcion": "Cerveza blanca belga, ligera y refrescante, con notas cítricas y un toque especiado. 4,9°",
+              "graduacion": "4.9°"
+            },
+            {
+              "nombre": "Gordon Christmas",
+              "descripcion": "Cerveza rojiza con notas de caramelo, frutos secos y maltas tostadas. 8,8°",
+              "graduacion": "8.8°"
+            },
+            {
+              "nombre": "Bush de Noël",
+              "descripcion": "Cerveza navideña potente, con notas de caramelo, frutas maduras y maltas tostadas. 12°",
+              "graduacion": "12°"
+            },
+            {
+              "nombre": "Gouden Carolus Christmas",
+              "descripcion": "Cerveza oscura y especiada, con aromas complejos y un sabor intenso y cálido. 10°",
+              "graduacion": "10°"
+            },
+            {
+              "nombre": "Mère Noël",
+              "descripcion": "Cerveza rubia de invierno, con carácter maltoso y notas afrutadas y especiadas. 8,5°",
+              "graduacion": "8.5°"
+            },
+            {
+              "nombre": "Abbaye des Rocs",
+              "descripcion": "Cerveza de carácter intenso, con notas de frutas maduras, maltas tostadas y especias."
+            },
+            {
+              "nombre": "Bons Vœux 37,5cl",
+              "descripcion": "Cerveza belga afrutada y maltosa, con un toque especiado y un amargor equilibrado. 9,5°",
+              "graduacion": "9.5°",
+              "volumen_cl": 37.5
+            },
+            {
+              "nombre": "Grimbergen Winter",
+              "descripcion": "Cerveza de invierno con notas de caramelo, frutas maduras y maltas tostadas. 7,5°",
+              "graduacion": "7.5°"
+            },
+            {
+              "nombre": "Corsendonk Christmas",
+              "descripcion": "Cerveza navideña de sabor maltoso y equilibrado, con notas de cilantro y regaliz. 8,1°",
+              "graduacion": "8.1°"
+            },
+            {
+              "nombre": "Delirium Christmas",
+              "descripcion": "Cerveza ámbar rojiza, con notas de caramelo, frutas maduras y especias navideñas. 10°",
+              "graduacion": "10°"
+            },
+            {
+              "nombre": "Barbe Noël",
+              "descripcion": "Cerveza navideña dorada, de carácter equilibrado, con notas maltosas y un toque especiado. 7,2°",
+              "graduacion": "7.2°"
+            },
+            {
+              "nombre": "Leffe Winter",
+              "descripcion": "Cerveza de invierno maltosa, con notas dulces, tostadas y especiadas. 6,6°",
+              "graduacion": "6.6°"
+            },
+            {
+              "nombre": "Gordon Christmas 0,0",
+              "descripcion": "Versión sin alcohol de Gordon Christmas, con carácter maltoso y notas dulces. 0,0°",
+              "graduacion": "0.0°"
+            }
+          ]
+        },
+        {
           "nombre": "CERVEZAS DE TRIGO",
           "productos": [
+            {
+              "nombre": "Hoegaarden Blanca",
+              "descripcion": "Cerveza blanca de trigo, aromatizada con cilantro",
+              "origen": "Belga",
+              "graduacion": "4.9°",
+              "precio_eur": 3.85
+            },
             {
               "nombre": "Hoegaarden Grand Cru",
               "descripcion": "Turbia dorada. Strong Ale de baja fermentación. Belga. 8,5°",
@@ -78,6 +180,27 @@
               "precio_eur": 3.50
             },
             {
+              "nombre": "Piraat",
+              "descripcion": "Cerveza belga, color ámbar, aromas variados",
+              "origen": "Belga",
+              "graduacion": "10.5°",
+              "precio_eur": 4.50
+            },
+            {
+              "nombre": "Brigand",
+              "descripcion": "Cerveza belga, fermentación alta y final amargo",
+              "origen": "Belga",
+              "graduacion": "9°",
+              "precio_eur": 4.85
+            },
+            {
+              "nombre": "Gordon Red",
+              "descripcion": "Bock belga",
+              "origen": "Belga",
+              "graduacion": "8.4°",
+              "precio_eur": 4.50
+            },
+            {
               "nombre": "Dinckel Privaat",
               "descripcion": "Trigo. Alemana. 5,6°",
               "origen": "Alemana",
@@ -89,6 +212,13 @@
               "descripcion": "Lager. Mexicana. 4,7°",
               "origen": "Mexicana",
               "graduacion": "4.7°",
+              "precio_eur": 3.50
+            },
+            {
+              "nombre": "Desperados",
+              "descripcion": "Francesa con toque de tequila",
+              "origen": "Francesa",
+              "graduacion": "5.9°",
               "precio_eur": 3.50
             },
             {
@@ -194,7 +324,7 @@
           ]
         },
         {
-          "nombre": "ABADIA",
+          "nombre": "ABADÍA",
           "productos": [
             {
               "nombre": "Leffe Blonde",
@@ -216,6 +346,13 @@
               "origen": "Belga",
               "graduacion": "8.5°",
               "precio_eur": 4.20
+            },
+            {
+              "nombre": "Grimbergen Blonde",
+              "descripcion": "Cerveza de abadía, sabor afrutado",
+              "origen": "Belga",
+              "graduacion": "6.7°",
+              "precio_eur": 4.00
             },
             {
               "nombre": "Grimbergen Triple",
@@ -342,6 +479,21 @@
               "origen": null,
               "graduacion": "5.6°",
               "precio_eur": 4.70
+            },
+            {
+              "nombre": "Charles Quint",
+              "descripcion": "Cerveza rubia dorada, intensa y afrutada, con notas especiadas y un final seco y ligeramente amargo.",
+              "precio_eur": 4.95
+            },
+            {
+              "nombre": "Carolus Triple",
+              "descripcion": "Cerveza rubia belga, potente y terminado con un ligero amargor.",
+              "precio_eur": 4.95
+            },
+            {
+              "nombre": "Val Dieu Triple",
+              "descripcion": "Cerveza rubia de abadía, intensa y equilibrada, con matices de malta y lúpulo.",
+              "precio_eur": 5.15
             }
           ]
         },
@@ -440,8 +592,9 @@
           "productos": [
             {
               "nombre": "1906",
-              "descripcion": null,
+              "descripcion": "Cerveza tipo ale, herencia familiar de Galicia",
               "origen": "Española",
+              "graduacion": "6.5°",
               "precio_eur": 3.00
             },
             {
@@ -574,6 +727,21 @@
               "origen": "Portuguesa",
               "graduacion": "5°",
               "precio_eur": 4.50
+            },
+            {
+              "nombre": "Founders",
+              "descripcion": "Cerveza negra, cremosa y tostada, con notas de chocolate, café y caramelo.",
+              "precio_eur": 5.15
+            }
+          ]
+        },
+        {
+          "nombre": "OTRAS",
+          "productos": [
+            {
+              "nombre": "Kasteel Rouge",
+              "descripcion": "Cerveza belga de cereza, dulce y afrutada, con un toque ácido. (Lambic y frutas)",
+              "precio_eur": 5.20
             }
           ]
         }

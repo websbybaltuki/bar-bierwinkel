@@ -2,6 +2,7 @@
 import { supportedLanguages, translations } from "./i18n/translations";
 import {
   allergenMeta,
+  formatEuro,
   getBottleBeerCatalog,
   getDrinkCatalog,
   getCompleteMenus,
@@ -34,7 +35,28 @@ const ALLERGEN_LABEL_OVERRIDES = {
 // Sin mapeo (sin cerveza en el menú): Becks.jpeg, BarbarBok.jpeg, Corona.jpeg,
 //   Dinckerlaker.jpeg, HogaerdaaenGranCru.jpeg (duplicado), ChouffeIPA.jpeg (duplicado)
 const BEER_IMAGES = {
+  // ── CERVEZAS DE NAVIDAD (temporada) ────────────────────────────────────────
+  "cervezas_botella_val_dieu_noel":             "/cervezas/navidad/ValdieuNoel.jpg",
+  "cervezas_botella_fort_lapin_snowlapin":      "/cervezas/navidad/Fortlapin.jpg",
+  "cervezas_botella_circus_winter_ale":         "/cervezas/navidad/Circus.jpg",
+  "cervezas_botella_grelotte":                  "/cervezas/navidad/Grelotte.jpg",
+  "cervezas_botella_tete_de_mort_x_mas":        "/cervezas/navidad/TeteDeMort.jpg",
+  "cervezas_botella_blanche_des_neiges":        "/cervezas/navidad/BlancheDesNeiges.jpg",
+  "cervezas_botella_gordon_christmas":          "/cervezas/navidad/GordonXmas.jpg",
+  "cervezas_botella_bush_de_noel":              "/cervezas/navidad/BushNoel.jpg",
+  "cervezas_botella_gouden_carolus_christmas":  "/cervezas/navidad/CarolusChristmas.jpg",
+  "cervezas_botella_mere_noel":                 "/cervezas/navidad/MereNoel.jpg",
+  "cervezas_botella_abbaye_des_rocs":           "/cervezas/navidad/AbbayeDesRocs.jpg",
+  "cervezas_botella_bons_v_ux_37_5cl":          "/cervezas/navidad/BonsVoeux.jpg",       // "œ" → "_" en normalizeKey
+  "cervezas_botella_grimbergen_winter":         "/cervezas/navidad/Grimbergenwinter.jpg",
+  "cervezas_botella_corsendonk_christmas":      "/cervezas/navidad/Corsendonk.jpg",
+  "cervezas_botella_delirium_christmas":        "/cervezas/navidad/DeliriumChristmas.jpg",
+  "cervezas_botella_barbe_noel":                "/cervezas/navidad/BarbeNoel.jpg",
+  "cervezas_botella_leffe_winter":              "/cervezas/navidad/LeffeWinter.jpg",
+  "cervezas_botella_gordon_christmas_0_0":      "/cervezas/navidad/GordonXmasS_A.jpg",
+
   // ── CERVEZAS DE TRIGO ──────────────────────────────────────────────────────
+  "cervezas_botella_hoegaarden_blanca":         "/cervezas/hoegaarden.jpeg",              // Hoegaarden Blanca
   "cervezas_botella_hoegaarden_grand_cru":      "/cervezas/HogaerdaaenGranCru.jpeg",       // Hoegaarden Grand Cru
   "cervezas_botella_hoegaarden_fruto_prohibido": "/cervezas/Hogaardenfrutoprohibido.jpg",   // Hoegaarden Fruto Prohibido
   "cervezas_botella_paulaner_50cl":             "/cervezas/Paulaner.jpeg",                // Paulaner 50cl
@@ -124,6 +146,13 @@ const BEER_IMAGES = {
   "cervezas_botella_troubadour_obscura":        "/cervezas/TroubadourObscura.jpeg",       // Troubadour Obscura
   "cervezas_botella_super_bock_stout":          "/cervezas/S%C3%BAperBockStout.jpeg",     // Super Bock Stout
 
+  // ── OTRAS ──────────────────────────────────────────────────────────────────
+  "cervezas_botella_kasteel_rouge":             "/cervezas/KasteelRouge.jpg",             // Kasteel Rouge
+  "cervezas_botella_charles_quint":             "/cervezas/CharlesQuint.jpg",             // Charles Quint
+  "cervezas_botella_carolus_triple":            "/cervezas/CarolusTripel.jpg",            // Carolus Triple
+  "cervezas_botella_val_dieu_triple":           "/cervezas/ValDieuTriple.jpg",            // Val Dieu Triple
+  "cervezas_botella_founders":                  "/cervezas/FoundersPorter.jpg",           // Founders
+
   // ── CERVEZAS SIN GLUTEN ────────────────────────────────────────────────────
   "cervezas_sin_gluten_dougall_s_ipa":                "/cervezas/DougallsIPAsingluten.jpg",       // Dougall's IPA
   "cervezas_sin_gluten_mahou_tostada_0_0_sin_gluten": "/cervezas/Mahoutostada00singluten.jpg",    // Mahou Tostada 0,0 Sin Gluten
@@ -182,6 +211,18 @@ const SHEET_SERVING_LABELS = {
 };
 
 const DEFAULT_SHEET_BEER_IMAGE = "/logo_bwk.png";
+// ponytail: foto por convención de nombre, src/assets/comida/<id del plato>.jpg. Sin foto, no se pinta nada.
+const FOOD_IMAGES = Object.fromEntries(
+  Object.entries(
+    import.meta.glob("./assets/comida/*.{jpg,jpeg,png,webp}", { eager: true, query: "?url", import: "default" })
+  ).map(([path, url]) => [path.split("/").pop().replace(/\.\w+$/, ""), url])
+);
+const renderFoodPhoto = (item) =>
+  FOOD_IMAGES[item.id] ? (
+    <a className="menu-item-photo" href={FOOD_IMAGES[item.id]} target="_blank" rel="noreferrer">
+      <img src={FOOD_IMAGES[item.id]} alt={item.name} loading="lazy" />
+    </a>
+  ) : null;
 const getAllergenLabel = (code) => ALLERGEN_LABEL_OVERRIDES[code] || allergenMeta[code]?.label || code;
 
 const getSheetValue = (row, ...keys) => {
@@ -242,8 +283,9 @@ const getSheetRowGroupName = (row, lang) =>
   DEFAULT_SHEET_GROUP_LABELS[lang] ||
   DEFAULT_SHEET_GROUP_LABELS.es;
 
-const getSheetRowNote = (row) =>
-  getSheetValue(row, "descripcion", "description", "nota", "note") || null;
+// descripcion_en / descripcion_fr / descripcion_de (opcionales) ganan a "descripcion" en su idioma
+const getSheetRowNote = (row, lang = "es") =>
+  getSheetValue(row, `descripcion_${lang}`, "descripcion", "description", "nota", "note") || null;
 
 const getSheetRowImage = (row) =>
   getSheetValue(row, "imagen", "image", "img", "foto", "photo", "image_url") || null;
@@ -260,6 +302,9 @@ const getSheetRowMatchKey = (row) =>
 
 const getBeerMatchKey = (beer) =>
   getCatalogMatchKey(beer?.menuSection, beer?.name);
+
+const hasRealCatalogImage = (beer) =>
+  Boolean(beer?.img) && beer.img !== DEFAULT_SHEET_BEER_IMAGE;
 
 const formatSheetRowPrice = (row, lang) => {
   const directPrice = parseSheetNumber(getSheetValue(row, "precio", "price"));
@@ -288,7 +333,7 @@ const formatSheetRowPrice = (row, lang) => {
   if (parts.length === 0) return null;
 
   return parts
-    .map((part) => `${part.label}: ${part.value.toFixed(2)} \u20AC`)
+    .map((part) => `${part.label}: ${formatEuro(part.value, lang)}`)
     .join(" / ");
 };
 
@@ -296,7 +341,7 @@ const buildSheetMenuItem = (row, lang) => ({
   id: buildSheetRowId(row),
   name: getSheetValue(row, "nombre", "name") || buildSheetRowId(row),
   price: formatSheetRowPrice(row, lang),
-  note: getSheetRowNote(row),
+  note: getSheetRowNote(row, lang),
   allergens: []
 });
 
@@ -429,6 +474,7 @@ function App() {
   const [sheetRows, setSheetRows] = useState([]);
   const [sheetLoaded, setSheetLoaded] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [albumFilter, setAlbumFilter] = useState("");
 
   const handleEmailClick = (e) => {
     const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
@@ -567,12 +613,9 @@ function App() {
   const filteredMenuSections = useMemo(() => {
     if (menuType === "menus") return [];
     let sections;
-    if (menuType === "postres") {
-      sections = localizedMenuSections.filter((section) => section.type === "food" && section.id === "postres");
-    } else if (menuType === "comida") {
-      sections = localizedMenuSections.filter(
-        (section) => section.type === "food" && section.id !== "postres" && section.id !== "menus"
-      );
+    if (menuType === "comida") {
+      // Postres va como última sección de Comida (solo tiene 2 productos)
+      sections = localizedMenuSections.filter((section) => section.type === "food" && section.id !== "menus");
     } else {
       sections = localizedMenuSections.filter((section) => section.type === "drink");
     }
@@ -590,7 +633,7 @@ function App() {
       if (!isSheetRowAvailable(ov)) return null;
 
       const price = formatSheetRowPrice(ov, lang);
-      const note = getSheetRowNote(ov);
+      const note = getSheetRowNote(ov, lang);
 
       return {
         ...item,
@@ -613,22 +656,44 @@ function App() {
     });
   }, [lang, localizedMenuSections, menuType, sheetOverrides, sheetRows, sheetRowsByMatchKey]);
 
+  const albumCatalog = useMemo(
+    () => beerCatalog.filter(hasRealCatalogImage),
+    [beerCatalog]
+  );
+  // Solo cervezas con foto: una recomendada sin foto saldría con el logo y descuadra la fila
   const weeklyBeers = useMemo(() => {
     if (!sheetLoaded) return [];
-    const featured = beerCatalog.filter((beer) => {
+    const featured = albumCatalog.filter((beer) => {
       const matchKey = getBeerMatchKey(beer);
       const row = sheetOverrides[beer.id] || (matchKey ? sheetRowsByMatchKey.get(matchKey) : null);
       return isSheetRowRecommended(row);
     });
     if (featured.length > 0) return featured.slice(0, 5);
-    return seededShuffle(beerCatalog, getWeekSeed()).slice(0, 5);
-  }, [beerCatalog, sheetOverrides, sheetLoaded, sheetRowsByMatchKey]);
+    return seededShuffle(albumCatalog, getWeekSeed()).slice(0, 5);
+  }, [albumCatalog, sheetOverrides, sheetLoaded, sheetRowsByMatchKey]);
+  const christmasBeers = useMemo(
+    () => albumCatalog.filter((beer) => beer.categoria === "CERVEZAS DE NAVIDAD"),
+    [albumCatalog]
+  );
+  const albumCategories = useMemo(
+    () => [...new Set(albumCatalog.map((beer) => beer.categoria).filter(Boolean))],
+    [albumCatalog]
+  );
+  const visibleAlbum = albumFilter ? albumCatalog.filter((beer) => beer.categoria === albumFilter) : albumCatalog;
+  const foodHighlights = useMemo(
+    () =>
+      localizedMenuSections
+        .filter((section) => section.type === "food")
+        .flatMap((section) => section.items)
+        .filter((item) => FOOD_IMAGES[item.id]),
+    [localizedMenuSections]
+  );
 
   const formatMenuPrice = (price) => {
     if (!price) return "";
     if (price === "Consultar") return price;
     if (typeof price === "string") return price;
-    return `${price.toFixed(2)} €`;
+    return formatEuro(price, lang);
   };
 
 
@@ -688,21 +753,40 @@ function App() {
     }, PAGE_TRANSITION_MS + 120);
   };
 
-  const goToBeerSubgroup = (beer) => {
-    const groupId = normalizeKey(beer.categoria);
-    const sectionId = beer.menuSection || "cervezas_botella";
-    setMenuType("bebida");
+  // Lleva al producto concreto de la carta y lo resalta; si no está, a su grupo/sección
+  const goToMenuItem = (type, itemId, fallbackElementIds = []) => {
+    setMenuType(type);
     navigateToPage("menu");
     window.setTimeout(() => {
-      const subgroupEl = document.getElementById(`subgroup-${groupId}`);
-      if (subgroupEl) {
-        subgroupEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        const sectionEl = document.getElementById(`section-${sectionId}`);
-        if (sectionEl) sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      const itemEl = document.getElementById(`item-${itemId}`);
+      const el = itemEl || fallbackElementIds.map((id) => document.getElementById(id)).find(Boolean);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: itemEl ? "center" : "start" });
+      if (!itemEl) return;
+      itemEl.classList.add("menu-item-flash");
+      window.setTimeout(() => itemEl.classList.remove("menu-item-flash"), 2400);
     }, PAGE_TRANSITION_MS + 120);
   };
+
+  const goToBeerSubgroup = (beer) =>
+    goToMenuItem("bebida", beer.id, [
+      `subgroup-${normalizeKey(beer.categoria)}`,
+      `section-${beer.menuSection || "cervezas_botella"}`
+    ]);
+
+  const scrollToMenuSection = (sectionId) =>
+    document.getElementById(`section-${sectionId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  // Altura real de la cabecera (cambia en móvil) para la barra de secciones fija y los saltos
+  useEffect(() => {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    const update = () => document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    update();
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     localStorage.setItem("bierwinkel-lang", lang);
@@ -852,6 +936,9 @@ function App() {
           <button className="nav-link-btn" onClick={() => goToHomeSection("historia")}>
             {t.navHistory}
           </button>
+          <button className="nav-link-btn nav-link-xmas" onClick={() => goToHomeSection("navidad")}>
+            ❄ {t.navXmas}
+          </button>
           <button className={`nav-link-btn ${activePage === "menu" ? "active" : ""}`} onClick={() => navigateToPage("menu")}>
             {t.navMenu}
           </button>
@@ -868,7 +955,7 @@ function App() {
             <button
               className="lang-dropdown-trigger"
               onClick={() => setLangMenuOpen((value) => !value)}
-              aria-label="Seleccion de idioma"
+              aria-label="Selección de idioma"
             >
               <img className="lang-flag-img" src={selectedLanguage.flagSrc} alt={selectedLanguage.flagAlt} />
               <span>{selectedLanguage.label}</span>
@@ -923,11 +1010,46 @@ function App() {
                   <span>{t.statTaps}</span>
                 </article>
                 <article>
-                  <strong>1998</strong>
+                  <strong>{t.statSince} 1998</strong>
                   <span>{t.statYear}</span>
                 </article>
               </div>
             </section>
+
+            {christmasBeers.length > 0 ? (
+            <section id="navidad" className="section reveal home-section xmas-section">
+              <div className="xmas-lights" aria-hidden="true"></div>
+              <div className="section-heading">
+                <p className="eyebrow">{t.xmasEyebrow}</p>
+                <h2>{t.xmasTitle}</h2>
+                <p className="xmas-intro">{t.xmasText}</p>
+              </div>
+              <div className="xmas-grid">
+                {christmasBeers.map((beer) => (
+                  <article
+                    className="beer-album-card xmas-card"
+                    key={beer.id}
+                    onClick={() => goToBeerSubgroup(beer)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") goToBeerSubgroup(beer); }}
+                  >
+                    <div className="beer-album-img-wrap">
+                      <img src={beer.img} alt={beer.name} loading="lazy" />
+                    </div>
+                    <div className="beer-album-info">
+                      <h3 className="beer-album-name">{beer.name}</h3>
+                      {beer.graduacion ? <p className="beer-album-abv">{beer.graduacion}</p> : null}
+                      {/* La descripción de la carta acaba en la graduación ("... 7°"); aquí ya va en su línea */}
+                      {beer.descripcion ? (
+                        <p className="xmas-desc">{beer.descripcion.replace(/\s*[\d.,]+°$/, "")}</p>
+                      ) : null}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+            ) : null}
 
             <section id="historia" className="section reveal home-section">
               <div className="section-heading">
@@ -940,6 +1062,12 @@ function App() {
                 <p>{t.historyP3}</p>
               </div>
             </section>
+
+            {/* Oculto hasta tener public/video/bierwinkel.mp4; descomentar al añadirlo.
+            <section id="video" className="section reveal home-section">
+              <video className="home-video" src="/video/bierwinkel.mp4" controls playsInline preload="metadata" />
+            </section>
+            */}
 
             <section id="cervezas-trigo" className="section reveal home-section">
               <div className="section-heading">
@@ -976,6 +1104,27 @@ function App() {
                 ))}
               </div>
             </section>
+
+            {foodHighlights.length > 0 ? (
+              <section id="cocina" className="section reveal home-section">
+                <div className="section-heading">
+                  <p className="eyebrow">{t.foodEyebrow}</p>
+                  <h2>{t.foodTitle}</h2>
+                </div>
+                <div className="food-strip">
+                  {foodHighlights.map((item) => (
+                    <button className="food-card" key={item.id} onClick={() => goToMenuItem("comida", item.id)}>
+                      <img src={FOOD_IMAGES[item.id]} alt={item.name} loading="lazy" />
+                      <span className="food-card-name">{item.name}</span>
+                      <span className="food-card-price">{formatMenuPrice(item.price)}</span>
+                    </button>
+                  ))}
+                </div>
+                <button className="btn primary food-strip-cta" onClick={() => { setMenuType("comida"); navigateToPage("menu"); }}>
+                  {t.foodBtn}
+                </button>
+              </section>
+            ) : null}
 
             <section id="eventos" className="section reveal home-section">
               <div className="section-heading">
@@ -1016,7 +1165,7 @@ function App() {
                   <h3>{t.addressTitle}</h3>
                   <p>{t.addressText}</p>
                   <div className="map-frame-wrap">
-                    <iframe src={MAP_EMBED_URL} title="Bierwinkel map home" allowFullScreen referrerPolicy="no-referrer-when-downgrade"></iframe>
+                    <iframe src={MAP_EMBED_URL} title="Bierwinkel map home" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"></iframe>
                     <a href={MAP_LINK_URL} target="_blank" rel="noreferrer" className="map-click-overlay" aria-label={t.mapLinkText}></a>
                   </div>
                 </article>
@@ -1029,9 +1178,6 @@ function App() {
                   </a>
                   <a className="btn ghost" href={`tel:${RESERVATION_PHONE.replace(/\s+/g, "")}`}>
                     {t.callBtn}: {RESERVATION_PHONE}
-                  </a>
-                  <a className="btn ghost" href={`tel:${MOBILE_PHONE.replace(/\s+/g, "")}`}>
-                    {t.mobileBtn}: {MOBILE_PHONE}
                   </a>
                   <a className="btn ghost" href={`mailto:${CONTACT_EMAIL}`} onClick={handleEmailClick}>
                     {emailCopied ? t.emailCopied : `Email: ${CONTACT_EMAIL}`}
@@ -1065,12 +1211,6 @@ function App() {
                 {t.menuTabDrink}
               </button>
               <button
-                className={`menu-type-btn ${menuType === "postres" ? "active" : ""}`}
-                onClick={() => setMenuType("postres")}
-              >
-                {t.menuTabDesserts}
-              </button>
-              <button
                 className={`menu-type-btn ${menuType === "menus" ? "active" : ""}`}
                 onClick={() => setMenuType("menus")}
               >
@@ -1080,6 +1220,15 @@ function App() {
 
             {menuType !== "menus" ? (
               <>
+                {filteredMenuSections.length > 1 ? (
+                  <nav className="menu-jump" aria-label={t.menuTitle}>
+                    {filteredMenuSections.map((section) => (
+                      <button key={section.id} className="menu-jump-btn" onClick={() => scrollToMenuSection(section.id)}>
+                        {section.category}
+                      </button>
+                    ))}
+                  </nav>
+                ) : null}
                 <div className={`menu-sections-grid ${filteredMenuSections.length === 1 ? "single-item" : ""}`}>
                   {filteredMenuSections.map((section) => (
                     <article className="menu-section-card" key={section.id || section.category} id={section.id ? `section-${section.id}` : undefined}>
@@ -1107,7 +1256,8 @@ function App() {
                             <h4 className="menu-subgroup-title">{group.category}</h4>
                             <ul className="menu-item-list">
                               {group.items.map((item) => (
-                                <li key={`${group.id}-${item.id || item.name}`}>
+                                <li key={`${group.id}-${item.id || item.name}`} id={item.id ? `item-${item.id}` : undefined}>
+                                  {renderFoodPhoto(item)}
                                   <div className="menu-item-row">
                                     <span className="menu-item-name">
                                       {item.name}
@@ -1138,7 +1288,8 @@ function App() {
                       ) : (
                         <ul className="menu-item-list">
                           {section.items.map((item) => (
-                            <li key={`${section.id || section.category}-${item.id || item.name}`}>
+                            <li key={`${section.id || section.category}-${item.id || item.name}`} id={item.id ? `item-${item.id}` : undefined}>
+                              {renderFoodPhoto(item)}
                               <div className="menu-item-row">
                                 <span className="menu-item-name">
                                   {item.name}
@@ -1175,24 +1326,33 @@ function App() {
                   <article className="menu-section-card complete-menu-card" key={menu.id}>
                     <div className="menu-item-row">
                       <h3>{menu.name}</h3>
-                      <span className="menu-item-price">{menu.price.toFixed(2)} €</span>
+                      <span className="menu-item-price">{formatEuro(menu.price, lang)}</span>
                     </div>
                     <div className="complete-menu-sections">
-                      {menu.sections.map((section) => (
-                        <div key={`${menu.id}-${section.id || section.name}`} className="complete-menu-block">
-                          <h4>{section.name}</h4>
-                          {section.options.length > 0 ? (
-                            <ul>
-                              {section.options.map((option) => (
-                                <li key={`${menu.id}-${section.id || section.name}-${option.id || option.name}`}>
-                                  <span>{option.name}</span>
-                                  {option.description ? <small>{option.description}</small> : null}
-                                </li>
-                              ))}
-                            </ul>
-                          ) : null}
-                        </div>
-                      ))}
+                      {menu.sections.map((section) => {
+                        // Si todas las opciones llevan la misma descripción, se muestra una sola vez al final
+                        const [first, ...rest] = section.options;
+                        const sharedNote =
+                          rest.length > 0 && first.description && rest.every((o) => o.description === first.description)
+                            ? first.description
+                            : null;
+                        return (
+                          <div key={`${menu.id}-${section.id || section.name}`} className="complete-menu-block">
+                            <h4>{section.name}</h4>
+                            {section.options.length > 0 ? (
+                              <ul>
+                                {section.options.map((option) => (
+                                  <li key={`${menu.id}-${section.id || section.name}-${option.id || option.name}`}>
+                                    <span>{option.name}</span>
+                                    {option.description && !sharedNote ? <small>{option.description}</small> : null}
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : null}
+                            {sharedNote ? <small className="complete-menu-shared-note">{sharedNote}</small> : null}
+                          </div>
+                        );
+                      })}
                     </div>
                   </article>
                 ))}
@@ -1251,8 +1411,22 @@ function App() {
               <h2>{t.albumTitle}</h2>
               <p>{t.albumText}</p>
             </div>
+            {albumCategories.length > 1 ? (
+              <div className="menu-jump album-filter" role="group" aria-label={t.albumTitle}>
+                {["", ...albumCategories].map((category) => (
+                  <button
+                    key={category || "all"}
+                    className={`menu-jump-btn ${albumFilter === category ? "active" : ""}`}
+                    aria-pressed={albumFilter === category}
+                    onClick={() => setAlbumFilter(category)}
+                  >
+                    {category || t.albumFilterAll}
+                  </button>
+                ))}
+              </div>
+            ) : null}
             <div className="beer-album-grid">
-              {beerCatalog.map((beer) => (
+              {visibleAlbum.map((beer) => (
                 <article
                   className="beer-album-card"
                   key={beer.id}
@@ -1300,7 +1474,7 @@ function App() {
                 <h3>{t.addressTitle}</h3>
                 <p>{t.addressText}</p>
                 <div className="map-frame-wrap">
-                  <iframe src={MAP_EMBED_URL} title="Bierwinkel map" allowFullScreen referrerPolicy="no-referrer-when-downgrade"></iframe>
+                  <iframe src={MAP_EMBED_URL} title="Bierwinkel map" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"></iframe>
                   <a href={MAP_LINK_URL} target="_blank" rel="noreferrer" className="map-click-overlay" aria-label={t.mapLinkText}></a>
                 </div>
               </article>
@@ -1313,9 +1487,6 @@ function App() {
                 </a>
                 <a className="btn ghost" href={`tel:${RESERVATION_PHONE.replace(/\s+/g, "")}`}>
                   {t.callBtn}: {RESERVATION_PHONE}
-                </a>
-                <a className="btn ghost" href={`tel:${MOBILE_PHONE.replace(/\s+/g, "")}`}>
-                  {t.mobileBtn}: {MOBILE_PHONE}
                 </a>
                 <a className="btn ghost" href={`mailto:${CONTACT_EMAIL}`} onClick={handleEmailClick}>
                   {emailCopied ? t.emailCopied : `Email: ${CONTACT_EMAIL}`}

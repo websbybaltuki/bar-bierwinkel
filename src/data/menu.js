@@ -11,25 +11,30 @@ export const getLocalizedText = (textObj, lang) => {
   return textObj?.[lang] || textObj?.es || textObj || "";
 };
 
+const PRICE_LOCALES = { es: "es-ES", en: "en-GB", fr: "fr-FR", de: "de-DE" };
+// 4.1 -> "4,10 €" (es/fr/de) o "4.10 €" (en)
+export const formatEuro = (value, lang) =>
+  `${Number(value).toLocaleString(PRICE_LOCALES[lang] || "es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+
 // Category translations
 const categories = {
-  BOTTLE_BEERS: { es: "Cervezas de botella", en: "Bottled beers", fr: "Bieres en bouteille", de: "Flaschenbiere" },
-  DRAFT_BEERS: { es: "Cervezas de barril", en: "Draft beers", fr: "Bieres pression", de: "Fassbiere" },
-  GLUTEN_FREE_BEERS: { es: "Cervezas sin gluten", en: "Gluten-free beers", fr: "Bieres sans gluten", de: "Glutenfreie Biere" },
-  NON_ALCOHOLIC_BEERS: { es: "Cervezas sin alcohol", en: "Non-alcoholic beers", fr: "Bieres sans alcool", de: "Alkoholfreie Biere" },
-  LAMBIC_FRUIT_BEERS: { es: "Cervezas Lambic y frutas", en: "Lambic and fruit beers", fr: "Bieres Lambic et aux fruits", de: "Lambic und Fruchtbiere" },
+  BOTTLE_BEERS: { es: "Cervezas de botella", en: "Bottled beers", fr: "Bières en bouteille", de: "Flaschenbiere" },
+  DRAFT_BEERS: { es: "Cervezas de barril", en: "Draft beers", fr: "Bières pression", de: "Fassbiere" },
+  GLUTEN_FREE_BEERS: { es: "Cervezas sin gluten", en: "Gluten-free beers", fr: "Bières sans gluten", de: "Glutenfreie Biere" },
+  NON_ALCOHOLIC_BEERS: { es: "Cervezas sin alcohol", en: "Non-alcoholic beers", fr: "Bières sans alcool", de: "Alkoholfreie Biere" },
+  LAMBIC_FRUIT_BEERS: { es: "Cervezas Lambic y frutas", en: "Lambic and fruit beers", fr: "Bières Lambic et aux fruits", de: "Lambic und Fruchtbiere" },
   CIDERS: { es: "Sidras", en: "Ciders", fr: "Cidres", de: "Cider" },
   WINES: { es: "Vinos", en: "Wines", fr: "Vins", de: "Weine" },
   LIQUORS: { es: "Licores / Cubatas / Otros", en: "Liquors / Cocktails / Others", fr: "Liqueurs / Cocktails / Autres", de: "Spirituosen / Cocktails / Andere" },
-  SOFT_DRINKS: { es: "Zumos y refrescos", en: "Juices and soft drinks", fr: "Jus et boissons fraiches", de: "Safte und Erfrischungsgetranke" },
-  TEAS: { es: "Infusiones y tes", en: "Infusions and teas", fr: "Infusions et thes", de: "Aufgusse und Tees" },
-  APPETIZERS: { es: "Aperitivos", en: "Appetizers", fr: "Aperitifs", de: "Vorspeisen" },
+  SOFT_DRINKS: { es: "Zumos y refrescos", en: "Juices and soft drinks", fr: "Jus et boissons fraîches", de: "Säfte und Erfrischungsgetränke" },
+  TEAS: { es: "Infusiones y tés", en: "Infusions and teas", fr: "Infusions et thés", de: "Aufgüsse und Tees" },
+  APPETIZERS: { es: "Aperitivos", en: "Appetizers", fr: "Apéritifs", de: "Vorspeisen" },
   SALADS: { es: "Ensaladas", en: "Salads", fr: "Salades", de: "Salate" },
   BURGERS: { es: "Hamburguesas", en: "Burgers", fr: "Hamburgers", de: "Burger" },
   HOT_DOGS: { es: "Perritos", en: "Hot dogs", fr: "Hot dogs", de: "Hot Dogs" },
-  GERMAN_SPECIALTIES: { es: "Salchichas y especialidades alemanas", en: "Sausages and German specialties", fr: "Saucisses et specialites allemandes", de: "Wurstchen und deutsche Spezialitaten" },
+  GERMAN_SPECIALTIES: { es: "Salchichas y especialidades alemanas", en: "Sausages and German specialties", fr: "Saucisses et spécialités allemandes", de: "Würstchen und deutsche Spezialitäten" },
   DESSERTS: { es: "Postres", en: "Desserts", fr: "Desserts", de: "Nachspeisen" },
-  MENUS: { es: "Menus completos", en: "Full menus", fr: "Menus complets", de: "Komplette Menus" }
+  MENUS: { es: "Menús completos", en: "Full menus", fr: "Menus complets", de: "Komplette Menüs" }
 };
 
 // Serving types translations
@@ -245,70 +250,70 @@ export const foodMenu = {
   appetizers: {
     category: categories.APPETIZERS,
     items: [
-      { id: "aros_cebolla", name: { es: "Aros de cebolla", en: "Onion rings", fr: "Rondelles d'oignon", de: "Zwiebelringe" }, price: 4.80, description: { es: "Acompanados de salsa barbacoa. 8 uds", en: "Served with BBQ sauce. 8 pcs", fr: "Accompagnes de sauce barbecue. 8 pcs", de: "Mit BBQ-Sauce serviert. 8 Stuck" } },
-      { id: "biernacker", name: "Biernacker", price: 4.95, description: { es: "Salchicha seca y pepinillos", en: "Dry sausage and pickles", fr: "Saucisse seche et cornichons", de: "Trockene Wurst und Gurken" } },
-      { id: "currywurst", name: "Currywurst", price: 5.95, description: { es: "Salchicha Thuringer con salsa curry", en: "Thuringer sausage with curry sauce", fr: "Saucisse Thuringer avec sauce curry", de: "Thuringer Wurst mit Currysauce" } },
-      { id: "plato_queso", name: { es: "Plato de queso", en: "Cheese plate", fr: "Assiette de fromages", de: "Kaseteller" }, price: 6.25, description: { es: "Queso manchego y queso ahumado frances", en: "Manchego cheese and French smoked cheese", fr: "Fromage manchego et fromage fume francais", de: "Manchego-Kase und franzosischer Raucherkase" } },
-      { id: "delicias_pollo", name: { es: "Delicias de pollo", en: "Chicken tenders", fr: "Delices de poulet", de: "Huhnchen-Leckerbissen" }, price: 5.45, description: { es: "Jugosas tiras de pollo rebozado con salsa barbacoa", en: "Juicy breaded chicken strips with BBQ sauce", fr: "Delicieuses lanières de poulet panees avec sauce barbecue", de: "Saftige panierte Huhnchenstreifen mit BBQ-Sauce" } },
-      { id: "croquetas_queso", name: { es: "Croquetas de queso", en: "Cheese croquettes", fr: "Croquettes de fromage", de: "Kasekroketten" }, price: 5.25, description: { es: "Con confitura de arandanos. 6 uds", en: "With blueberry jam. 6 pcs", fr: "Avec confiture de myrtilles. 6 pcs", de: "Mit Blaubeermarmelade. 6 Stuck" } },
-      { id: "camembert_frito", name: { es: "Camembert frito", en: "Fried Camembert", fr: "Camembert frit", de: "Frittierter Camembert" }, price: 7.85, description: { es: "Con confitura de arandanos", en: "With blueberry jam", fr: "Avec confiture de myrtilles", de: "Mit Blaubeermarmelade" } },
-      { id: "chips_huevo_bacon", name: { es: "Chips huevo y bacon", en: "Egg and bacon chips", fr: "Frites oeuf et bacon", de: "Pommes mit Ei und Speck" }, price: 6.45, description: { es: "Hechas con patatas fritas de baston", en: "Made with french fries", fr: "Faites avec des frites", de: "Mit Pommes frites" } },
-      { id: "chips_cheddar_bacon", name: { es: "Chips cheddar y bacon", en: "Cheddar and bacon chips", fr: "Frites cheddar et bacon", de: "Pommes mit Cheddar und Speck" }, price: 6.35, description: { es: "Hechas con patatas fritas de baston", en: "Made with french fries", fr: "Faites avec des frites", de: "Mit Pommes frites" } },
-      { id: "patatas_bravas", name: { es: "Patatas bravas", en: "Bravas potatoes", fr: "Patatas bravas", de: "Patatas bravas" }, price: 5.75, description: { es: "Las de toda la vida. Pidelas tambien con alioli", en: "The classic ones. Also available with aioli", fr: "Les classiques. Demandez-les aussi avec l'aioli", de: "Die klassischen. Auch mit Aioli erhaltlich" } },
-      { id: "tabla_campanard", name: { es: "Tabla campanard", en: "Campanard platter", fr: "Planche campanard", de: "Campanard-Platte" }, price: 7.55, description: { es: "Patatas gajo a las siete salsas", en: "Potato wedges with seven sauces", fr: "Pommes de terre en quartiers aux sept sauces", de: "Kartoffelecken mit sieben Saucen" } },
-      { id: "nachos_cheese", name: { es: "Nachos cheese", en: "Cheese nachos", fr: "Nachos fromage", de: "Kase-Nachos" }, price: 5.25, description: { es: "Triangulitos de cheddar acompanados de guacamole", en: "Cheddar triangles served with guacamole", fr: "Triangles de cheddar accompagnes de guacamole", de: "Cheddar-Dreiecke mit Guacamole" } },
-      { id: "tabla_pate_quesos", name: { es: "Tabla de pate y quesos", en: "Pate and cheese board", fr: "Planche de pate et fromages", de: "Pastete- und Kaseplatte" }, price: 14.45, description: { es: "Seleccion de quesos y pate", en: "Selection of cheeses and pate", fr: "Selection de fromages et pate", de: "Auswahl an Kase und Pastete" } }
+      { id: "aros_cebolla", name: { es: "Aros de cebolla", en: "Onion rings", fr: "Rondelles d'oignon", de: "Zwiebelringe" }, price: 4.80, description: { es: "Acompañados de salsa barbacoa. 8 uds", en: "Served with BBQ sauce. 8 pcs", fr: "Accompagnés de sauce barbecue. 8 pcs", de: "Mit BBQ-Sauce serviert. 8 Stück" } },
+      { id: "biernacker", name: "Biernacker", price: 4.95, description: { es: "Salchicha seca y pepinillos", en: "Dry sausage and pickles", fr: "Saucisse sèche et cornichons", de: "Trockene Wurst und Gurken" } },
+      { id: "currywurst", name: "Currywurst", price: 5.95, description: { es: "Salchicha Thüringer con salsa curry", en: "Thüringer sausage with curry sauce", fr: "Saucisse Thüringer avec sauce curry", de: "Thüringer Wurst mit Currysauce" } },
+      { id: "plato_queso", name: { es: "Plato de queso", en: "Cheese plate", fr: "Assiette de fromages", de: "Käseteller" }, price: 6.25, description: { es: "Queso manchego y queso ahumado francés", en: "Manchego cheese and French smoked cheese", fr: "Fromage manchego et fromage fumé français", de: "Manchego-Käse und französischer Räucherkäse" } },
+      { id: "delicias_pollo", name: { es: "Delicias de pollo", en: "Chicken tenders", fr: "Délices de poulet", de: "Hühnchen-Leckerbissen" }, price: 5.45, description: { es: "Jugosas tiras de pollo rebozado con salsa barbacoa", en: "Juicy breaded chicken strips with BBQ sauce", fr: "Délicieuses lanières de poulet panées avec sauce barbecue", de: "Saftige panierte Hühnchenstreifen mit BBQ-Sauce" } },
+      { id: "croquetas_queso", name: { es: "Croquetas de queso", en: "Cheese croquettes", fr: "Croquettes de fromage", de: "Käsekroketten" }, price: 5.25, description: { es: "Con confitura de arándanos. 6 uds", en: "With blueberry jam. 6 pcs", fr: "Avec confiture de myrtilles. 6 pcs", de: "Mit Blaubeermarmelade. 6 Stück" } },
+      { id: "camembert_frito", name: { es: "Camembert frito", en: "Fried Camembert", fr: "Camembert frit", de: "Frittierter Camembert" }, price: 7.85, description: { es: "Con confitura de arándanos", en: "With blueberry jam", fr: "Avec confiture de myrtilles", de: "Mit Blaubeermarmelade" } },
+      { id: "chips_huevo_bacon", name: { es: "Chips huevo y bacon", en: "Egg and bacon chips", fr: "Frites œuf et bacon", de: "Pommes mit Ei und Speck" }, price: 6.45, description: { es: "Hechas con patatas fritas de bastón", en: "Made with french fries", fr: "Faites avec des frites", de: "Mit Pommes frites" } },
+      { id: "chips_cheddar_bacon", name: { es: "Chips cheddar y bacon", en: "Cheddar and bacon chips", fr: "Frites cheddar et bacon", de: "Pommes mit Cheddar und Speck" }, price: 6.35, description: { es: "Hechas con patatas fritas de bastón", en: "Made with french fries", fr: "Faites avec des frites", de: "Mit Pommes frites" } },
+      { id: "patatas_bravas", name: { es: "Patatas bravas", en: "Bravas potatoes", fr: "Patatas bravas", de: "Patatas bravas" }, price: 5.75, description: { es: "Las de toda la vida. Pídelas también con alioli", en: "The classic ones. Also available with aioli", fr: "Les classiques. Demandez-les aussi avec l'aioli", de: "Die klassischen. Auch mit Aioli erhältlich" } },
+      { id: "tabla_campanard", name: { es: "Tabla Campañard", en: "Campañard platter", fr: "Planche Campañard", de: "Campañard-Platte" }, price: 7.55, description: { es: "Patatas gajo a las siete salsas", en: "Potato wedges with seven sauces", fr: "Pommes de terre en quartiers aux sept sauces", de: "Kartoffelecken mit sieben Saucen" } },
+      { id: "nachos_cheese", name: { es: "Nachos cheese", en: "Cheese nachos", fr: "Nachos fromage", de: "Käse-Nachos" }, price: 5.25, description: { es: "Triangulitos de cheddar acompañados de guacamole", en: "Cheddar triangles served with guacamole", fr: "Triangles de cheddar accompagnés de guacamole", de: "Cheddar-Dreiecke mit Guacamole" } },
+      { id: "tabla_pate_quesos", name: { es: "Tabla de paté y quesos", en: "Pâté and cheese board", fr: "Planche de pâté et fromages", de: "Pastete- und Käseplatte" }, price: 14.45, description: { es: "Selección de quesos y paté", en: "Selection of cheeses and pâté", fr: "Sélection de fromages et pâté", de: "Auswahl an Käse und Pastete" } }
     ]
   },
   salads: {
     category: categories.SALADS,
     items: [
-      { id: "ensalada_templada", name: { es: "Ensalada templada", en: "Warm salad", fr: "Salade tiede", de: "Lauwarmer Salat" }, price: 7.75, description: { es: "Mix de ensalada, tomate, bacon a la plancha, cebolla crujiente. Aderezada con crema balsamica", en: "Mixed greens, tomato, grilled bacon, crispy onion. Dressed with balsamic cream", fr: "Melange de salade, tomate, bacon grille, oignon croustillant. Assaisonnee de creme balsamique", de: "Salatmischung, Tomate, gegrillter Speck, knusprige Zwiebeln. Mit Balsamico-Creme angerichtet" } },
-      { id: "ensalada_pollo", name: { es: "Ensalada de pollo", en: "Chicken salad", fr: "Salade de poulet", de: "Huhnchensalat" }, price: 7.95, description: { es: "Mix de ensalada, tomate, pollo a la plancha. Aderezada con salsa cesar", en: "Mixed greens, tomato, grilled chicken. Dressed with Caesar sauce", fr: "Melange de salade, tomate, poulet grille. Assaisonnee de sauce cesar", de: "Salatmischung, Tomate, gegrilltes Huhnchen. Mit Caesar-Sauce angerichtet" } },
-      { id: "ensalada_queso_feta", name: { es: "Ensalada de queso feta", en: "Feta cheese salad", fr: "Salade au fromage feta", de: "Fetakase-Salat" }, price: 7.25, description: { es: "Mix de ensalada, tomate, queso feta. Aderezada con vinagreta de la casa", en: "Mixed greens, tomato, feta cheese. Dressed with house vinaigrette", fr: "Melange de salade, tomate, fromage feta. Assaisonnee de vinaigrette maison", de: "Salatmischung, Tomate, Fetakase. Mit Hausvinaigrette angerichtet" } },
-      { id: "ensalada_ventresca", name: { es: "Ensalada de ventresca", en: "Tuna belly salad", fr: "Salade de ventresca", de: "Thunfischbauch-Salat" }, price: 9.45, description: { es: "Ventresca, tomate y frutos secos. Aderezada con crema balsamica", en: "Tuna belly, tomato and nuts. Dressed with balsamic cream", fr: "Ventresca, tomate et fruits secs. Assaisonnee de creme balsamique", de: "Thunfischbauch, Tomate und Nusse. Mit Balsamico-Creme angerichtet" } }
+      { id: "ensalada_templada", name: { es: "Ensalada templada", en: "Warm salad", fr: "Salade tiède", de: "Lauwarmer Salat" }, price: 7.75, description: { es: "Mix de ensalada, tomate, bacon a la plancha, cebolla crujiente. Aderezada con crema balsámica", en: "Mixed greens, tomato, grilled bacon, crispy onion. Dressed with balsamic cream", fr: "Mélange de salade, tomate, bacon grillé, oignon croustillant. Assaisonnée de crème balsamique", de: "Salatmischung, Tomate, gegrillter Speck, knusprige Zwiebeln. Mit Balsamico-Creme angerichtet" } },
+      { id: "ensalada_pollo", name: { es: "Ensalada de pollo", en: "Chicken salad", fr: "Salade de poulet", de: "Hühnchensalat" }, price: 7.95, description: { es: "Mix de ensalada, tomate, pollo a la plancha. Aderezada con salsa césar", en: "Mixed greens, tomato, grilled chicken. Dressed with Caesar sauce", fr: "Mélange de salade, tomate, poulet grillé. Assaisonnée de sauce césar", de: "Salatmischung, Tomate, gegrilltes Hühnchen. Mit Caesar-Sauce angerichtet" } },
+      { id: "ensalada_queso_feta", name: { es: "Ensalada de queso feta", en: "Feta cheese salad", fr: "Salade au fromage feta", de: "Fetakäse-Salat" }, price: 7.25, description: { es: "Mix de ensalada, tomate, queso feta. Aderezada con vinagreta de la casa", en: "Mixed greens, tomato, feta cheese. Dressed with house vinaigrette", fr: "Mélange de salade, tomate, fromage feta. Assaisonnée de vinaigrette maison", de: "Salatmischung, Tomate, Fetakäse. Mit Hausvinaigrette angerichtet" } },
+      { id: "ensalada_ventresca", name: { es: "Ensalada de ventresca", en: "Tuna belly salad", fr: "Salade de ventresca", de: "Thunfischbauch-Salat" }, price: 9.45, description: { es: "Ventresca, tomate y frutos secos. Aderezada con crema balsámica", en: "Tuna belly, tomato and nuts. Dressed with balsamic cream", fr: "Ventresca, tomate et fruits secs. Assaisonnée de crème balsamique", de: "Thunfischbauch, Tomate und Nüsse. Mit Balsamico-Creme angerichtet" } }
     ]
   },
   burgers: {
     category: categories.BURGERS,
     items: [
-      { id: "hamburguesa_ternera", name: { es: "Hamburguesa ternera", en: "Beef burger", fr: "Hamburger boeuf", de: "Rindfleisch-Burger" }, price: 8.90, description: { es: "Hamburguesa de ternera de 125gr. Mix lechugas, tomate, queso cheddar. Acompanada de patatas fritas", en: "125g beef burger. Mixed lettuce, tomato, cheddar cheese. Served with fries", fr: "Hamburger de boeuf de 125g. Melange de laitues, tomate, fromage cheddar. Accompagne de frites", de: "125g Rindfleisch-Burger. Salatmischung, Tomate, Cheddar-Kase. Mit Pommes frites" } },
-      { id: "hamburguesa_buey", name: { es: "Hamburguesa buey", en: "Ox burger", fr: "Hamburger boeuf aged", de: "Ochsen-Burger" }, price: 11.90, description: { es: "Hamburguesa de buey de 200gr. Mix lechugas, tomate, queso cheddar. Acompanada de patatas fritas", en: "200g ox burger. Mixed lettuce, tomato, cheddar cheese. Served with fries", fr: "Hamburger de boeuf de 200g. Melange de laitues, tomate, fromage cheddar. Accompagne de frites", de: "200g Ochsen-Burger. Salatmischung, Tomate, Cheddar-Kase. Mit Pommes frites" } },
-      { id: "hamburguesa_angus", name: { es: "Hamburguesa angus", en: "Angus burger", fr: "Hamburger Angus", de: "Angus-Burger" }, price: 11.90, description: { es: "Hamburguesa Angus de 200gr. Mix lechugas, tomate, queso cheddar. Acompanada de patatas fritas", en: "200g Angus burger. Mixed lettuce, tomato, cheddar cheese. Served with fries", fr: "Hamburger Angus de 200g. Melange de laitues, tomate, fromage cheddar. Accompagne de frites", de: "200g Angus-Burger. Salatmischung, Tomate, Cheddar-Kase. Mit Pommes frites" } },
-      { id: "hamburguesa_pollo", name: { es: "Hamburguesa pollo", en: "Chicken burger", fr: "Hamburger poulet", de: "Huhnchen-Burger" }, price: 8.75, description: { es: "Hamburguesa de pollo de 125gr. Mix lechugas, tomate, queso cheddar. Acompanada de patatas fritas", en: "125g chicken burger. Mixed lettuce, tomato, cheddar cheese. Served with fries", fr: "Hamburger de poulet de 125g. Melange de laitues, tomate, fromage cheddar. Accompagne de frites", de: "125g Huhnchen-Burger. Salatmischung, Tomate, Cheddar-Kase. Mit Pommes frites" } }
+      { id: "hamburguesa_ternera", name: { es: "Hamburguesa ternera", en: "Beef burger", fr: "Hamburger bœuf", de: "Rindfleisch-Burger" }, price: 8.90, description: { es: "Hamburguesa de ternera de 125gr. Mix lechugas, tomate, queso cheddar. Acompañada de patatas fritas", en: "125g beef burger. Mixed lettuce, tomato, cheddar cheese. Served with fries", fr: "Hamburger de bœuf de 125g. Mélange de laitues, tomate, fromage cheddar. Accompagné de frites", de: "125g Rindfleisch-Burger. Salatmischung, Tomate, Cheddar-Käse. Mit Pommes frites" } },
+      { id: "hamburguesa_buey", name: { es: "Hamburguesa buey", en: "Ox burger", fr: "Hamburger bœuf aged", de: "Ochsen-Burger" }, price: 11.90, description: { es: "Hamburguesa de buey de 200gr. Mix lechugas, tomate, queso cheddar. Acompañada de patatas fritas", en: "200g ox burger. Mixed lettuce, tomato, cheddar cheese. Served with fries", fr: "Hamburger de bœuf de 200g. Mélange de laitues, tomate, fromage cheddar. Accompagné de frites", de: "200g Ochsen-Burger. Salatmischung, Tomate, Cheddar-Käse. Mit Pommes frites" } },
+      { id: "hamburguesa_angus", name: { es: "Hamburguesa angus", en: "Angus burger", fr: "Hamburger Angus", de: "Angus-Burger" }, price: 11.90, description: { es: "Hamburguesa Angus de 200gr. Mix lechugas, tomate, queso cheddar. Acompañada de patatas fritas", en: "200g Angus burger. Mixed lettuce, tomato, cheddar cheese. Served with fries", fr: "Hamburger Angus de 200g. Mélange de laitues, tomate, fromage cheddar. Accompagné de frites", de: "200g Angus-Burger. Salatmischung, Tomate, Cheddar-Käse. Mit Pommes frites" } },
+      { id: "hamburguesa_pollo", name: { es: "Hamburguesa pollo", en: "Chicken burger", fr: "Hamburger poulet", de: "Hühnchen-Burger" }, price: 8.75, description: { es: "Hamburguesa de pollo de 125gr. Mix lechugas, tomate, queso cheddar. Acompañada de patatas fritas", en: "125g chicken burger. Mixed lettuce, tomato, cheddar cheese. Served with fries", fr: "Hamburger de poulet de 125g. Mélange de laitues, tomate, fromage cheddar. Accompagné de frites", de: "125g Hühnchen-Burger. Salatmischung, Tomate, Cheddar-Käse. Mit Pommes frites" } }
     ],
     modifiers: [
-      { id: "extra_huevo", name: { es: "Anadir huevo", en: "Add egg", fr: "Ajouter oeuf", de: "Ei hinzufugen" }, price: 1.0 },
-      { id: "extra_bacon", name: { es: "Anadir bacon", en: "Add bacon", fr: "Ajouter bacon", de: "Speck hinzufugen" }, price: 1.0 }
+      { id: "extra_huevo", name: { es: "Añadir huevo", en: "Add egg", fr: "Ajouter œuf", de: "Ei hinzufügen" }, price: 1.0 },
+      { id: "extra_bacon", name: { es: "Añadir bacon", en: "Add bacon", fr: "Ajouter bacon", de: "Speck hinzufügen" }, price: 1.0 }
     ]
   },
   hotDogs: {
     category: categories.HOT_DOGS,
     items: [
-      { id: "perrito_caliente", name: { es: "Perrito caliente", en: "Hot dog", fr: "Hot dog", de: "Hot Dog" }, price: 7.45, description: { es: "Salchicha frankfurt, pepinillo aleman y cebolla crujiente. Acompanado de patatas fritas", en: "Frankfurt sausage, German pickle and crispy onion. Served with fries", fr: "Saucisse de Francfort, cornichon allemand et oignon croustillant. Accompagne de frites", de: "Frankfurter Wurst, deutsche Gurke und knusprige Zwiebeln. Mit Pommes frites" } }
+      { id: "perrito_caliente", name: { es: "Perrito caliente", en: "Hot dog", fr: "Hot dog", de: "Hot Dog" }, price: 7.45, description: { es: "Salchicha frankfurt, pepinillo alemán y cebolla crujiente. Acompañado de patatas fritas", en: "Frankfurt sausage, German pickle and crispy onion. Served with fries", fr: "Saucisse de Francfort, cornichon allemand et oignon croustillant. Accompagné de frites", de: "Frankfurter Wurst, deutsche Gurke und knusprige Zwiebeln. Mit Pommes frites" } }
     ]
   },
   germanSpecialties: {
     category: categories.GERMAN_SPECIALTIES,
     sausageTypes: [
-      { id: "bockwurst_ahumada", name: { es: "Bockwurst ahumada", en: "Smoked Bockwurst", fr: "Bockwurst fumee", de: "Geraucher Bockwurst" } },
-      { id: "thuringer_especiada", name: { es: "Thüringer especiada", en: "Spiced Thuringer", fr: "Thuringer epicee", de: "Gewurzte Thuringer" } },
-      { id: "rindswurst_ternera", name: { es: "Rindswurst de ternera", en: "Beef Rindswurst", fr: "Rindswurst de boeuf", de: "Rindswurst" } },
-      { id: "hungara_picante", name: { es: "Hungara picante", en: "Spicy Hungarian", fr: "Hongroise piquante", de: "Scharfe Ungarische" } }
+      { id: "bockwurst_ahumada", name: { es: "Bockwurst ahumada", en: "Smoked Bockwurst", fr: "Bockwurst fumée", de: "Geräucherte Bockwurst" } },
+      { id: "thuringer_especiada", name: { es: "Thüringer especiada", en: "Spiced Thüringer", fr: "Thüringer épicée", de: "Gewürzte Thüringer" } },
+      { id: "rindswurst_ternera", name: { es: "Rindswurst de ternera", en: "Beef Rindswurst", fr: "Rindswurst de bœuf", de: "Rindswurst" } },
+      { id: "hungara_picante", name: { es: "Húngara picante", en: "Spicy Hungarian", fr: "Hongroise piquante", de: "Scharfe Ungarische" } }
     ],
     sideOptions: [
       { id: "patatas_fritas", name: { es: "Patatas fritas", en: "French fries", fr: "Frites", de: "Pommes frites" } },
-      { id: "pure_patatas", name: { es: "Pure de patatas", en: "Mashed potatoes", fr: "Puree de pommes de terre", de: "Kartoffelpuree" } },
+      { id: "pure_patatas", name: { es: "Puré de patatas", en: "Mashed potatoes", fr: "Purée de pommes de terre", de: "Kartoffelpüree" } },
       { id: "chucrut", name: { es: "Chucrut", en: "Sauerkraut", fr: "Choucroute", de: "Sauerkraut" } }
     ],
     items: [
-      { id: "plato_salchicha_alemana", name: { es: "Plato salchicha alemana (a elegir)", en: "German sausage plate (choice)", fr: "Assiette de saucisse allemande (au choix)", de: "Deutscher Wurstteller (nach Wahl)" }, price: 7.90, description: { es: "Mix de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Melange de salade et accompagnement au choix (frites, puree de pommes de terre ou choucroute)", de: "Salatmischung und Beilage nach Wahl (Pommes, Kartoffelpuree oder Sauerkraut)" } },
-      { id: "plato_salchicha_hungara_picante", name: { es: "Plato salchicha hungara picante", en: "Spicy Hungarian sausage plate", fr: "Assiette de saucisse hongroise piquante", de: "Scharfer ungarischer Wurstteller" }, price: 8.85, description: { es: "Mix de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Melange de salade et accompagnement au choix (frites, puree de pommes de terre ou choucroute)", de: "Salatmischung und Beilage nach Wahl (Pommes, Kartoffelpuree oder Sauerkraut)" } },
-      { id: "plato_sugerencia_2_salchichas", name: { es: "Plato sugerencia (2 salchichas a elegir)", en: "Suggestion plate (2 sausages of choice)", fr: "Assiette suggestion (2 saucisses au choix)", de: "Vorschlagsteller (2 Wurstchen nach Wahl)" }, price: 14.80, description: { es: "Mix de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Melange de salade et accompagnement au choix (frites, puree de pommes de terre ou choucroute)", de: "Salatmischung und Beilage nach Wahl (Pommes, Kartoffelpuree oder Sauerkraut)" } },
-      { id: "tabla_hamburgo_4_salchichas", name: { es: "Tabla Hamburgo (4 salchichas a elegir)", en: "Hamburg platter (4 sausages of choice)", fr: "Planche Hambourg (4 saucisses au choix)", de: "Hamburger Platte (4 Wurstchen nach Wahl)" }, price: 27.25, description: { es: "Mix de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Melange de salade et accompagnement au choix (frites, puree de pommes de terre ou choucroute)", de: "Salatmischung und Beilage nach Wahl (Pommes, Kartoffelpuree oder Sauerkraut)" } },
-      { id: "tabla_campanard_y_algo_mas", name: { es: "Tabla campanard y algo mas", en: "Campanard platter and more", fr: "Planche campanard et plus", de: "Campanard-Platte und mehr" }, price: 10.45, description: { es: "Patatas gajo y salchicha bockwurst a las siete salsas", en: "Potato wedges and bockwurst sausage with seven sauces", fr: "Pommes de terre en quartiers et saucisse bockwurst aux sept sauces", de: "Kartoffelecken und Bockwurst mit sieben Saucen" } },
-      { id: "frikadellen", name: "Frikadellen", price: 9.95, description: { es: "Albondigas de carne especiada al estilo aleman. Acompanado de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "German-style spiced meat patties. Served with salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Boulettes de viande epicee a l'allemande. Accompagnees de salade et accompagnement au choix (frites, puree ou choucroute)", de: "Deutsche gewurzte Fleischpflanzerl. Mit Salat und Beilage nach Wahl (Pommes, Kartoffelpuree oder Sauerkraut)" } },
-      { id: "codillo_de_cerdo", name: { es: "Codillo de cerdo", en: "Pork knuckle", fr: "Jarret de porc", de: "Schweinshaxe" }, price: 17.75, description: { es: "Hecho al horno al estilo aleman. Acompanado de ensalada, pure de patatas y chucrut", en: "Oven-baked German style. Served with salad, mashed potatoes and sauerkraut", fr: "Cuit au four a l'allemande. Accompagne de salade, puree de pommes de terre et choucroute", de: "Im deutschen Stil im Ofen gebacken. Mit Salat, Kartoffelpuree und Sauerkraut" } }
+      { id: "plato_salchicha_alemana", name: { es: "Plato salchicha alemana (a elegir)", en: "German sausage plate (choice)", fr: "Assiette de saucisse allemande (au choix)", de: "Deutscher Wurstteller (nach Wahl)" }, price: 7.90, description: { es: "Mix de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Mélange de salade et accompagnement au choix (frites, purée de pommes de terre ou choucroute)", de: "Salatmischung und Beilage nach Wahl (Pommes, Kartoffelpüree oder Sauerkraut)" } },
+      { id: "plato_salchicha_hungara_picante", name: { es: "Plato salchicha húngara picante", en: "Spicy Hungarian sausage plate", fr: "Assiette de saucisse hongroise piquante", de: "Scharfer ungarischer Wurstteller" }, price: 8.85, description: { es: "Mix de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Mélange de salade et accompagnement au choix (frites, purée de pommes de terre ou choucroute)", de: "Salatmischung und Beilage nach Wahl (Pommes, Kartoffelpüree oder Sauerkraut)" } },
+      { id: "plato_sugerencia_2_salchichas", name: { es: "Plato sugerencia (2 salchichas a elegir)", en: "Suggestion plate (2 sausages of choice)", fr: "Assiette suggestion (2 saucisses au choix)", de: "Vorschlagsteller (2 Würstchen nach Wahl)" }, price: 14.80, description: { es: "Mix de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Mélange de salade et accompagnement au choix (frites, purée de pommes de terre ou choucroute)", de: "Salatmischung und Beilage nach Wahl (Pommes, Kartoffelpüree oder Sauerkraut)" } },
+      { id: "tabla_hamburgo_4_salchichas", name: { es: "Tabla Hamburgo (4 salchichas a elegir)", en: "Hamburg platter (4 sausages of choice)", fr: "Planche Hambourg (4 saucisses au choix)", de: "Hamburger Platte (4 Würstchen nach Wahl)" }, price: 27.25, description: { es: "Mix de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Mélange de salade et accompagnement au choix (frites, purée de pommes de terre ou choucroute)", de: "Salatmischung und Beilage nach Wahl (Pommes, Kartoffelpüree oder Sauerkraut)" } },
+      { id: "tabla_campanard_y_algo_mas", name: { es: "Tabla Campañard y algo más", en: "Campañard platter and more", fr: "Planche Campañard et plus", de: "Campañard-Platte und mehr" }, price: 10.45, description: { es: "Patatas gajo y salchicha bockwurst a las siete salsas", en: "Potato wedges and bockwurst sausage with seven sauces", fr: "Pommes de terre en quartiers et saucisse bockwurst aux sept sauces", de: "Kartoffelecken und Bockwurst mit sieben Saucen" } },
+      { id: "frikadellen", name: "Frikadellen", price: 9.95, description: { es: "Albóndigas de carne especiada al estilo alemán. Acompañado de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "German-style spiced meat patties. Served with salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Boulettes de viande épicée à l'allemande. Accompagnées de salade et accompagnement au choix (frites, purée ou choucroute)", de: "Deutsche gewürzte Fleischpflanzerl. Mit Salat und Beilage nach Wahl (Pommes, Kartoffelpüree oder Sauerkraut)" } },
+      { id: "codillo_de_cerdo", name: { es: "Codillo de cerdo", en: "Pork knuckle", fr: "Jarret de porc", de: "Schweinshaxe" }, price: 17.75, description: { es: "Hecho al horno al estilo alemán. Acompañado de ensalada, puré de patatas y chucrut", en: "Oven-baked German style. Served with salad, mashed potatoes and sauerkraut", fr: "Cuit au four à l'allemande. Accompagné de salade, purée de pommes de terre et choucroute", de: "Im deutschen Stil im Ofen gebacken. Mit Salat, Kartoffelpüree und Sauerkraut" } }
     ]
   },
   desserts: {
@@ -329,17 +334,17 @@ export const fullMenus = {
   menus: [
     {
       id: "menu_basic",
-      name: { es: "Menu Basic", en: "Basic Menu", fr: "Menu Basic", de: "Basic-Menu" },
+      name: { es: "Menú Basic", en: "Basic Menu", fr: "Menu Basic", de: "Basic-Menü" },
       price: 15.90,
       includes: [
         {
           type: "starter_choice",
-          name: { es: "Entrante a elegir", en: "Starter of your choice", fr: "Entree au choix", de: "Vorspeise nach Wahl" },
+          name: { es: "Entrante a elegir", en: "Starter of your choice", fr: "Entrée au choix", de: "Vorspeise nach Wahl" },
           options: [
-            { id: "ensalada_pollo", name: { es: "Ensalada de pollo", en: "Chicken salad", fr: "Salade de poulet", de: "Huhnchensalat" } },
-            { id: "ensalada_queso_feta", name: { es: "Ensalada de queso feta", en: "Feta cheese salad", fr: "Salade au fromage feta", de: "Fetakase-Salat" } },
+            { id: "ensalada_pollo", name: { es: "Ensalada de pollo", en: "Chicken salad", fr: "Salade de poulet", de: "Hühnchensalat" } },
+            { id: "ensalada_queso_feta", name: { es: "Ensalada de queso feta", en: "Feta cheese salad", fr: "Salade au fromage feta", de: "Fetakäse-Salat" } },
             { id: "aros_cebolla", name: { es: "Aros de cebolla", en: "Onion rings", fr: "Rondelles d'oignon", de: "Zwiebelringe" } },
-            { id: "delicias_pollo", name: { es: "Delicias de pollo", en: "Chicken tenders", fr: "Delices de poulet", de: "Huhnchen-Leckerbissen" } },
+            { id: "delicias_pollo", name: { es: "Delicias de pollo", en: "Chicken tenders", fr: "Délices de poulet", de: "Hühnchen-Leckerbissen" } },
             { id: "camembert_frito", name: { es: "Camembert frito", en: "Fried Camembert", fr: "Camembert frit", de: "Frittierter Camembert" } }
           ]
         },
@@ -347,95 +352,95 @@ export const fullMenus = {
           type: "main_choice",
           name: { es: "Plato de salchicha a elegir", en: "Sausage dish of your choice", fr: "Plat de saucisse au choix", de: "Wurstgericht nach Wahl" },
           options: [
-            { id: "bockwurst_ahumada", name: { es: "Bockwurst ahumada", en: "Smoked Bockwurst", fr: "Bockwurst fumee", de: "Geraucher Bockwurst" }, description: { es: "Mix de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Melange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } },
-            { id: "thuringer_especiada", name: { es: "Thüringer especiada", en: "Spiced Thuringer", fr: "Thuringer epicee", de: "Gewurzte Thuringer" }, description: { es: "Mix de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Melange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } },
-            { id: "hungara_picante", name: { es: "Hungara picante", en: "Spicy Hungarian", fr: "Hongroise piquante", de: "Scharfe Ungarische" }, description: { es: "Mix de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Melange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } },
-            { id: "rindswurst_ternera", name: { es: "Rindswurst de ternera", en: "Beef Rindswurst", fr: "Rindswurst de boeuf", de: "Rindswurst" }, description: { es: "Mix de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Melange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } }
+            { id: "bockwurst_ahumada", name: { es: "Bockwurst ahumada", en: "Smoked Bockwurst", fr: "Bockwurst fumée", de: "Geräucherte Bockwurst" }, description: { es: "Mix de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Mélange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } },
+            { id: "thuringer_especiada", name: { es: "Thüringer especiada", en: "Spiced Thüringer", fr: "Thüringer épicée", de: "Gewürzte Thüringer" }, description: { es: "Mix de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Mélange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } },
+            { id: "hungara_picante", name: { es: "Húngara picante", en: "Spicy Hungarian", fr: "Hongroise piquante", de: "Scharfe Ungarische" }, description: { es: "Mix de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Mélange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } },
+            { id: "rindswurst_ternera", name: { es: "Rindswurst de ternera", en: "Beef Rindswurst", fr: "Rindswurst de bœuf", de: "Rindswurst" }, description: { es: "Mix de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Mélange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } }
           ]
         },
         {
           type: "drink_included",
-          name: { es: "1 bebida incluida", en: "1 drink included", fr: "1 boisson incluse", de: "1 Getrank inklusive" },
+          name: { es: "1 bebida incluida", en: "1 drink included", fr: "1 boisson incluse", de: "1 Getränk inklusive" },
           options: [
             { id: "agua", name: { es: "Agua", en: "Water", fr: "Eau", de: "Wasser" } },
-            { id: "refresco", name: { es: "Refresco", en: "Soft drink", fr: "Boisson gazeuse", de: "Erfrischungsgetrank" } },
+            { id: "refresco", name: { es: "Refresco", en: "Soft drink", fr: "Boisson gazeuse", de: "Erfrischungsgetränk" } },
             { id: "copa_vino", name: { es: "Copa de vino", en: "Glass of wine", fr: "Verre de vin", de: "Glas Wein" } },
-            { id: "cerveza_sin_alcohol", name: { es: "Cerveza sin alcohol", en: "Non-alcoholic beer", fr: "Biere sans alcool", de: "Alkoholfreies Bier" } },
-            { id: "jarra_lager", name: { es: "Jarra de cerveza lager", en: "Lager beer mug", fr: "Chope de biere lager", de: "Lagerbier-Krug" } }
+            { id: "cerveza_sin_alcohol", name: { es: "Cerveza sin alcohol", en: "Non-alcoholic beer", fr: "Bière sans alcool", de: "Alkoholfreies Bier" } },
+            { id: "jarra_lager", name: { es: "Jarra de cerveza lager", en: "Lager beer mug", fr: "Chope de bière lager", de: "Lagerbier-Krug" } }
           ]
         }
       ]
     },
     {
       id: "menu_privaat",
-      name: { es: "Menu Privaat", en: "Privaat Menu", fr: "Menu Privaat", de: "Privaat-Menu" },
+      name: { es: "Menú Privaat", en: "Privaat Menu", fr: "Menu Privaat", de: "Privaat-Menü" },
       price: 18.95,
       includes: [
         {
           type: "starter_choice",
-          name: { es: "Entrante a elegir", en: "Starter of your choice", fr: "Entree au choix", de: "Vorspeise nach Wahl" },
+          name: { es: "Entrante a elegir", en: "Starter of your choice", fr: "Entrée au choix", de: "Vorspeise nach Wahl" },
           options: [
-            { id: "ensalada_pollo", name: { es: "Ensalada de pollo", en: "Chicken salad", fr: "Salade de poulet", de: "Huhnchensalat" } },
-            { id: "ensalada_queso_feta", name: { es: "Ensalada de queso feta", en: "Feta cheese salad", fr: "Salade au fromage feta", de: "Fetakase-Salat" } },
+            { id: "ensalada_pollo", name: { es: "Ensalada de pollo", en: "Chicken salad", fr: "Salade de poulet", de: "Hühnchensalat" } },
+            { id: "ensalada_queso_feta", name: { es: "Ensalada de queso feta", en: "Feta cheese salad", fr: "Salade au fromage feta", de: "Fetakäse-Salat" } },
             { id: "aros_cebolla", name: { es: "Aros de cebolla", en: "Onion rings", fr: "Rondelles d'oignon", de: "Zwiebelringe" } },
-            { id: "delicias_pollo", name: { es: "Delicias de pollo", en: "Chicken tenders", fr: "Delices de poulet", de: "Huhnchen-Leckerbissen" } },
-            { id: "croquetas_queso", name: { es: "Croquetas de queso", en: "Cheese croquettes", fr: "Croquettes de fromage", de: "Kasekroketten" } }
+            { id: "delicias_pollo", name: { es: "Delicias de pollo", en: "Chicken tenders", fr: "Délices de poulet", de: "Hühnchen-Leckerbissen" } },
+            { id: "croquetas_queso", name: { es: "Croquetas de queso", en: "Cheese croquettes", fr: "Croquettes de fromage", de: "Käsekroketten" } }
           ]
         },
         {
           type: "main_choice",
-          name: { es: "Plato especialidad a elegir", en: "Specialty dish of your choice", fr: "Plat de specialite au choix", de: "Spezialitat nach Wahl" },
+          name: { es: "Plato especialidad a elegir", en: "Specialty dish of your choice", fr: "Plat de spécialité au choix", de: "Spezialität nach Wahl" },
           options: [
-            { id: "plato_sugerencia_2_salchichas", name: { es: "Plato sugerencia (2 salchichas a elegir)", en: "Suggestion plate (2 sausages of choice)", fr: "Assiette suggestion (2 saucisses au choix)", de: "Vorschlagsteller (2 Wurstchen nach Wahl)" }, description: { es: "Mix de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Melange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } },
-            { id: "frikadellen_menu", name: "Frikadellen", description: { es: "Albondigas de carne especiada al estilo aleman. Acompanado de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "German-style spiced meat patties. Served with salad and side of your choice", fr: "Boulettes de viande epicee a l'allemande. Accompagnees de salade et accompagnement au choix", de: "Deutsche gewurzte Fleischpflanzerl. Mit Salat und Beilage nach Wahl" } }
+            { id: "plato_sugerencia_2_salchichas", name: { es: "Plato sugerencia (2 salchichas a elegir)", en: "Suggestion plate (2 sausages of choice)", fr: "Assiette suggestion (2 saucisses au choix)", de: "Vorschlagsteller (2 Würstchen nach Wahl)" }, description: { es: "Mix de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Mélange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } },
+            { id: "frikadellen_menu", name: "Frikadellen", description: { es: "Albóndigas de carne especiada al estilo alemán. Acompañado de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "German-style spiced meat patties. Served with salad and side of your choice", fr: "Boulettes de viande épicée à l'allemande. Accompagnées de salade et accompagnement au choix", de: "Deutsche gewürzte Fleischpflanzerl. Mit Salat und Beilage nach Wahl" } }
           ]
         },
         {
           type: "drink_included",
-          name: { es: "1 bebida incluida", en: "1 drink included", fr: "1 boisson incluse", de: "1 Getrank inklusive" },
+          name: { es: "1 bebida incluida", en: "1 drink included", fr: "1 boisson incluse", de: "1 Getränk inklusive" },
           options: [
             { id: "agua", name: { es: "Agua", en: "Water", fr: "Eau", de: "Wasser" } },
-            { id: "refresco", name: { es: "Refresco", en: "Soft drink", fr: "Boisson gazeuse", de: "Erfrischungsgetrank" } },
+            { id: "refresco", name: { es: "Refresco", en: "Soft drink", fr: "Boisson gazeuse", de: "Erfrischungsgetränk" } },
             { id: "copa_vino", name: { es: "Copa de vino", en: "Glass of wine", fr: "Verre de vin", de: "Glas Wein" } },
-            { id: "cerveza_sin_alcohol", name: { es: "Cerveza sin alcohol", en: "Non-alcoholic beer", fr: "Biere sans alcool", de: "Alkoholfreies Bier" } },
-            { id: "jarra_lager", name: { es: "Jarra de cerveza lager", en: "Lager beer mug", fr: "Chope de biere lager", de: "Lagerbier-Krug" } }
+            { id: "cerveza_sin_alcohol", name: { es: "Cerveza sin alcohol", en: "Non-alcoholic beer", fr: "Bière sans alcool", de: "Alkoholfreies Bier" } },
+            { id: "jarra_lager", name: { es: "Jarra de cerveza lager", en: "Lager beer mug", fr: "Chope de bière lager", de: "Lagerbier-Krug" } }
           ]
         }
       ]
     },
     {
       id: "menu_premium",
-      name: { es: "Menu Premium", en: "Premium Menu", fr: "Menu Premium", de: "Premium-Menu" },
+      name: { es: "Menú Premium", en: "Premium Menu", fr: "Menu Premium", de: "Premium-Menü" },
       price: 24.45,
       includes: [
         {
           type: "starter_choice",
-          name: { es: "Entrante a elegir", en: "Starter of your choice", fr: "Entree au choix", de: "Vorspeise nach Wahl" },
+          name: { es: "Entrante a elegir", en: "Starter of your choice", fr: "Entrée au choix", de: "Vorspeise nach Wahl" },
           options: [
-            { id: "ensalada_pollo", name: { es: "Ensalada de pollo", en: "Chicken salad", fr: "Salade de poulet", de: "Huhnchensalat" } },
-            { id: "ensalada_queso_feta", name: { es: "Ensalada de queso feta", en: "Feta cheese salad", fr: "Salade au fromage feta", de: "Fetakase-Salat" } },
+            { id: "ensalada_pollo", name: { es: "Ensalada de pollo", en: "Chicken salad", fr: "Salade de poulet", de: "Hühnchensalat" } },
+            { id: "ensalada_queso_feta", name: { es: "Ensalada de queso feta", en: "Feta cheese salad", fr: "Salade au fromage feta", de: "Fetakäse-Salat" } },
             { id: "aros_cebolla", name: { es: "Aros de cebolla", en: "Onion rings", fr: "Rondelles d'oignon", de: "Zwiebelringe" } },
-            { id: "delicias_pollo", name: { es: "Delicias de pollo", en: "Chicken tenders", fr: "Delices de poulet", de: "Huhnchen-Leckerbissen" } },
-            { id: "croquetas_queso", name: { es: "Croquetas de queso", en: "Cheese croquettes", fr: "Croquettes de fromage", de: "Kasekroketten" } }
+            { id: "delicias_pollo", name: { es: "Delicias de pollo", en: "Chicken tenders", fr: "Délices de poulet", de: "Hühnchen-Leckerbissen" } },
+            { id: "croquetas_queso", name: { es: "Croquetas de queso", en: "Cheese croquettes", fr: "Croquettes de fromage", de: "Käsekroketten" } }
           ]
         },
         {
           type: "main_choice",
-          name: { es: "Plato especialidad a elegir", en: "Specialty dish of your choice", fr: "Plat de specialite au choix", de: "Spezialitat nach Wahl" },
+          name: { es: "Plato especialidad a elegir", en: "Specialty dish of your choice", fr: "Plat de spécialité au choix", de: "Spezialität nach Wahl" },
           options: [
-            { id: "plato_3_salchichas", name: { es: "Plato 3 salchichas", en: "3 sausages plate", fr: "Assiette 3 saucisses", de: "3 Wurstchen Teller" }, description: { es: "Mix de ensalada y guarnicion a elegir (patatas fritas, pure de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Melange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } },
-            { id: "codillo_cerdo_menu", name: { es: "Codillo de cerdo", en: "Pork knuckle", fr: "Jarret de porc", de: "Schweinshaxe" }, description: { es: "Hecho al horno al estilo aleman. Acompanado de ensalada, pure de patatas y chucrut", en: "Oven-baked German style. Served with salad, mashed potatoes and sauerkraut", fr: "Cuit au four a l'allemande. Accompagne de salade, puree de pommes de terre et choucroute", de: "Im deutschen Stil im Ofen gebacken. Mit Salat, Kartoffelpuree und Sauerkraut" } }
+            { id: "plato_3_salchichas", name: { es: "Plato 3 salchichas", en: "3 sausages plate", fr: "Assiette 3 saucisses", de: "3 Würstchen Teller" }, description: { es: "Mix de ensalada y guarnición a elegir (patatas fritas, puré de patatas o chucrut)", en: "Mixed salad and side of your choice (fries, mashed potatoes or sauerkraut)", fr: "Mélange de salade et accompagnement au choix", de: "Salatmischung und Beilage nach Wahl" } },
+            { id: "codillo_cerdo_menu", name: { es: "Codillo de cerdo", en: "Pork knuckle", fr: "Jarret de porc", de: "Schweinshaxe" }, description: { es: "Hecho al horno al estilo alemán. Acompañado de ensalada, puré de patatas y chucrut", en: "Oven-baked German style. Served with salad, mashed potatoes and sauerkraut", fr: "Cuit au four à l'allemande. Accompagné de salade, purée de pommes de terre et choucroute", de: "Im deutschen Stil im Ofen gebacken. Mit Salat, Kartoffelpüree und Sauerkraut" } }
           ]
         },
         {
           type: "drink_included",
-          name: { es: "1 bebida incluida", en: "1 drink included", fr: "1 boisson incluse", de: "1 Getrank inklusive" },
+          name: { es: "1 bebida incluida", en: "1 drink included", fr: "1 boisson incluse", de: "1 Getränk inklusive" },
           options: [
             { id: "agua", name: { es: "Agua", en: "Water", fr: "Eau", de: "Wasser" } },
-            { id: "refresco", name: { es: "Refresco", en: "Soft drink", fr: "Boisson gazeuse", de: "Erfrischungsgetrank" } },
+            { id: "refresco", name: { es: "Refresco", en: "Soft drink", fr: "Boisson gazeuse", de: "Erfrischungsgetränk" } },
             { id: "copa_vino", name: { es: "Copa de vino", en: "Glass of wine", fr: "Verre de vin", de: "Glas Wein" } },
-            { id: "cerveza_sin_alcohol", name: { es: "Cerveza sin alcohol", en: "Non-alcoholic beer", fr: "Biere sans alcool", de: "Alkoholfreies Bier" } },
-            { id: "jarra_lager", name: { es: "Jarra de cerveza lager", en: "Lager beer mug", fr: "Chope de biere lager", de: "Lagerbier-Krug" } }
+            { id: "cerveza_sin_alcohol", name: { es: "Cerveza sin alcohol", en: "Non-alcoholic beer", fr: "Bière sans alcool", de: "Alkoholfreies Bier" } },
+            { id: "jarra_lager", name: { es: "Jarra de cerveza lager", en: "Lager beer mug", fr: "Chope de bière lager", de: "Lagerbier-Krug" } }
           ]
         }
       ]
@@ -514,7 +519,7 @@ const formatPrices = (prices, lang) => {
     .map((p) => {
       const type = getLocalizedText(p.type, lang);
       const vol = p.volume ? ` ${p.volume}` : "";
-      return `${type}${vol}: ${p.price.toFixed(2)}€`;
+      return `${type}${vol}: ${formatEuro(p.price, lang)}`;
     })
     .join(" / ");
 };
@@ -586,6 +591,14 @@ export const getMenuSections = (lang) => {
     items: (group.items || []).map((item) => formatMenuItem(item, lang))
   }));
 
+  // Barril primero: son los grifos rotativos, lo que más cambia
+  sections.push({
+    id: "cervezas_barril",
+    type: "drink",
+    category: getLocalizedText(drinksMenu.draftBeers.category, lang),
+    items: drinksMenu.draftBeers.items.map((item) => formatMenuItem(item, lang))
+  });
+
   sections.push({
     id: "cervezas_botella",
     type: "drink",
@@ -595,13 +608,6 @@ export const getMenuSections = (lang) => {
         ? bottleBeerGroups.flatMap((group) => group.items)
         : drinksMenu.bottleBeers.items.map((item) => formatMenuItem(item, lang)),
     groups: bottleBeerGroups.length > 0 ? bottleBeerGroups : undefined
-  });
-
-  sections.push({
-    id: "cervezas_barril",
-    type: "drink",
-    category: getLocalizedText(drinksMenu.draftBeers.category, lang),
-    items: drinksMenu.draftBeers.items.map((item) => formatMenuItem(item, lang))
   });
 
   sections.push({
