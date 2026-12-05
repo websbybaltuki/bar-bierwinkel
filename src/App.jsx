@@ -34,6 +34,7 @@ const ALLERGEN_LABEL_OVERRIDES = {
 // Mapeo: ID de cerveza (generado desde Cervezas.json) → archivo de imagen en /public/cervezas/
 // Sin mapeo (sin cerveza en el menú): Becks.jpeg, BarbarBok.jpeg, Corona.jpeg,
 //   Dinckerlaker.jpeg, HogaerdaaenGranCru.jpeg (duplicado), ChouffeIPA.jpeg (duplicado)
+const DEFAULT_SHEET_BEER_IMAGE = "/logo_bwk.png";
 const BEER_IMAGES = {
   // ── CERVEZAS DE NAVIDAD (temporada) ────────────────────────────────────────
   "cervezas_botella_val_dieu_noel":             "/cervezas/navidad/ValdieuNoel.jpg",
@@ -54,6 +55,15 @@ const BEER_IMAGES = {
   "cervezas_botella_barbe_noel":                "/cervezas/navidad/BarbeNoel.jpg",
   "cervezas_botella_leffe_winter":              "/cervezas/navidad/LeffeWinter.jpg",
   "cervezas_botella_gordon_christmas_0_0":      "/cervezas/navidad/GordonXmasS_A.jpg",
+  "cervezas_botella_st_bernardus_christmas_ale":"/cervezas/navidad/StBernardus.jpg",
+  "cervezas_botella_pere_noel":                 "/cervezas/navidad/PeredeNoel.jpg",
+  "cervezas_botella_rochehaut_hivern_ale":      "/cervezas/navidad/Rochehaut.jpg",
+  "cervezas_botella_lupulus_hibernatus":        "/cervezas/navidad/Hibernatus.jpg",
+  "cervezas_botella_stille_nacht":              "/cervezas/navidad/StilleNacht.jpg",
+  "cervezas_botella_st_feuillien_cuvee_de_noel":"/cervezas/navidad/CuveedeNoel.jpg",
+  "cervezas_botella_n_ice_chouffe":             "/cervezas/navidad/NiceChouffe.jpg",
+  "cervezas_botella_anosteke_hiver":            DEFAULT_SHEET_BEER_IMAGE,  // ponytail: sin foto aún, sale el logo
+  "cervezas_botella_ours_polaire":              "/cervezas/navidad/OursPolaire.jpg",
 
   // ── CERVEZAS DE TRIGO ──────────────────────────────────────────────────────
   "cervezas_botella_hoegaarden_blanca":         "/cervezas/hoegaarden.jpeg",              // Hoegaarden Blanca
@@ -210,7 +220,6 @@ const SHEET_SERVING_LABELS = {
   shot: { es: "Chupito", en: "Shot", fr: "Shot", de: "Schnaps" }
 };
 
-const DEFAULT_SHEET_BEER_IMAGE = "/logo_bwk.png";
 // ponytail: foto por convención de nombre, src/assets/comida/<id del plato>.jpg. Sin foto, no se pinta nada.
 const FOOD_IMAGES = Object.fromEntries(
   Object.entries(
@@ -672,8 +681,8 @@ function App() {
     return seededShuffle(albumCatalog, getWeekSeed()).slice(0, 5);
   }, [albumCatalog, sheetOverrides, sheetLoaded, sheetRowsByMatchKey]);
   const christmasBeers = useMemo(
-    () => albumCatalog.filter((beer) => beer.categoria === "CERVEZAS DE NAVIDAD"),
-    [albumCatalog]
+    () => beerCatalog.filter((beer) => beer.categoria === "CERVEZAS DE NAVIDAD"),
+    [beerCatalog]
   );
   const albumCategories = useMemo(
     () => [...new Set(albumCatalog.map((beer) => beer.categoria).filter(Boolean))],

@@ -95,6 +95,51 @@
               "nombre": "Gordon Christmas 0,0",
               "descripcion": "Versión sin alcohol de Gordon Christmas, con carácter maltoso y notas dulces. 0,0°",
               "graduacion": "0.0°"
+            },
+            {
+              "nombre": "St. Bernardus Christmas Ale",
+              "descripcion": "Cerveza oscura, intensa y con cuerpo. Destacan las notas de caramelo, frutos secos y especias, con un final cálido y dulce. 10°",
+              "graduacion": "10°"
+            },
+            {
+              "nombre": "Père Noël",
+              "descripcion": "Ámbar y lupulada, con aromas herbales y florales. De sabor seco, con notas de caramelo y un amargor pronunciado. 7°",
+              "graduacion": "7°"
+            },
+            {
+              "nombre": "Rochehaut Hivern'Ale",
+              "descripcion": "Intensa y maltosa, con notas de caramelo, avellanas y azúcar moreno. Cálida y envolvente. 10°",
+              "graduacion": "10°"
+            },
+            {
+              "nombre": "Lupulus Hibernatus",
+              "descripcion": "Oscura y tostada, con notas de café, malta y canela. De carácter intenso y especiado. 9,5°",
+              "graduacion": "9.5°"
+            },
+            {
+              "nombre": "Stille Nacht",
+              "descripcion": "Dorada y especiada, con notas afrutadas de pera, vainilla y pimienta. Equilibrada y aromática. 9°",
+              "graduacion": "9°"
+            },
+            {
+              "nombre": "St-Feuillien Cuvée de Noël",
+              "descripcion": "Oscura y maltosa, con notas de caramelo, frutos oscuros y especias. Suave y redonda en boca. 9°",
+              "graduacion": "9°"
+            },
+            {
+              "nombre": "N'ice Chouffe",
+              "descripcion": "Oscura, potente y especiada. Destacan las notas de tomillo, naranja y malta, con un final cálido. 10°",
+              "graduacion": "10°"
+            },
+            {
+              "nombre": "Anosteké Hiver",
+              "descripcion": "Ámbar y afrutada, con notas de papaya, vainilla y canela. Equilibrio entre dulzor y amargor. 8°",
+              "graduacion": "8°"
+            },
+            {
+              "nombre": "Ours Polaire",
+              "descripcion": "Triple belga elaborada con miel. Aromas de frutas y notas dulces de miel, con cuerpo y una agradable calidez. 10°",
+              "graduacion": "10°"
             }
           ]
         },
