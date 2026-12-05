@@ -62,7 +62,7 @@ const BEER_IMAGES = {
   "cervezas_botella_stille_nacht":              "/cervezas/navidad/StilleNacht.jpg",
   "cervezas_botella_st_feuillien_cuvee_de_noel":"/cervezas/navidad/CuveedeNoel.jpg",
   "cervezas_botella_n_ice_chouffe":             "/cervezas/navidad/NiceChouffe.jpg",
-  "cervezas_botella_anosteke_hiver":            DEFAULT_SHEET_BEER_IMAGE,  // ponytail: sin foto aún, sale el logo
+  "cervezas_botella_anosteke_hiver":            "/cervezas/navidad/Anosteke.jpg",
   "cervezas_botella_ours_polaire":              "/cervezas/navidad/OursPolaire.jpg",
 
   // ── CERVEZAS DE TRIGO ──────────────────────────────────────────────────────
